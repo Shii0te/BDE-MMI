@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140.9 69.38">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #3ef2a3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 6px;
+      }
+    </style>
+  </defs>
+  <g id="boucle">
+    <path id="boucle-2" data-name="boucle" class="cls-1" d="M3,45.22C8.38,36.32,26.37,9.18,57.23,4.21c5.58-.9,27.82-4.49,35.38,7.38,7.57,11.89-3.2,33.67-16.9,39.48-4.1,1.74-11.74,3.44-14.15.28-2.14-2.81.75-8.27.99-8.7,7.4-13.62,44.42-19.99,63.49-1.78,8.51,8.13,11.05,18.86,11.87,25.52"/>
+  </g>
+</svg>

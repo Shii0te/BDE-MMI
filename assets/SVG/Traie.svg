@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284.18 31.64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #3ef2a3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 12px;
+      }
+    </style>
+  </defs>
+  <g id="Traie">
+    <path id="Traie-2" data-name="Traie" class="cls-1" d="M6,25.64c37.74-7.95,81.77-14.73,131.08-17.83,52.96-3.34,100.53-1.71,141.1,2.01"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.85 95.17">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #d6f6f4;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #043178;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 8px;
+      }
+
+      .cls-3 {
+        fill: #41f699;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <g id="calendrier">
+      <path class="cls-3" d="M6.63,40.64h80.8v35.74c0,7.17-5.82,12.99-12.99,12.99H19.62c-7.17,0-12.99-5.82-12.99-12.99v-35.74h0Z" transform="translate(-4.2 3.26) rotate(-3.8)"/>
+      <path class="cls-1" d="M5.18,16.37h78.11v8.3c0,7.17-5.82,12.99-12.99,12.99H18.17c-7.17,0-12.99-5.82-12.99-12.99v-8.3h0Z" transform="translate(90.16 51.04) rotate(176.2)"/>
+      <path class="cls-2" d="M25.29,6.18c.59,6.33,1.19,12.66,1.78,18.99"/>
+      <path class="cls-2" d="M57.73,22c-.46-6-.92-12-1.38-18"/>
+      <path class="cls-2" d="M5.47,42.49c33.84-2.13,34.91-2.2,79-4.98"/>
+      <rect class="cls-2" x="5.52" y="15.58" width="80.8" height="73.83" rx="12.99" ry="12.99" transform="translate(-3.37 3.16) rotate(-3.8)"/>
+      <circle class="cls-2" cx="27.34" cy="57.88" r=".27"/>
+      <circle class="cls-2" cx="45.38" cy="56.2" r=".27"/>
+      <circle class="cls-2" cx="63.22" cy="54.28" r=".27"/>
+      <circle class="cls-2" cx="28.56" cy="73.05" r=".27"/>
+      <circle class="cls-2" cx="46.2" cy="71.37" r=".27"/>
+    </g>
+  </g>
+</svg>

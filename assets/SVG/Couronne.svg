@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 69.91 62.99">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #3ef2a3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 8px;
+      }
+    </style>
+  </defs>
+  <g id="Couronne">
+    <g id="Couronne-2" data-name="Couronne">
+      <path class="cls-1" d="M40.99,58.99c-12.33-6.92-24.66-13.85-36.99-20.77L16.86,4c2.44,6.99,4.88,13.98,7.32,20.97l21.76-14.64c-1.58,8.37-3.16,16.75-4.75,25.12l24.73-2.97c-11.14,8.77-22.29,17.54-33.43,26.31"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666.67 533.33">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #043178;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 66.67px;
+      }
+    </style>
+  </defs>
+  <g id="Calque_1-2" data-name="Calque 1">
+    <g id="mail">
+      <polyline class="cls-1" points="66.67 90 333.33 286.67 600 90"/>
+      <rect class="cls-1" x="33.33" y="33.33" width="600" height="466.67" rx="66.67" ry="66.67"/>
+    </g>
+  </g>
+</svg>

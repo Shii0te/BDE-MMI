@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./style.css">
+    <!-- favicon -->
+    <link rel="icon" href="./assets/SVG/Walid.svg" type="image/svg+xml">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Modak&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="./">
+                <img src="./assets/logo/walid.svg" alt="" width="155" height="40">
+                <img src="./assets/logo/mmi.svg" alt="" width="155" height="40">
+            </a>
+
+            <div>
+                <ul>
+                    <li><a href="./">Accueil</a></li>
+                    <li><a href="./a-propos">À propos</a></li>
+                    <li><a href="./evenements">Événements</a></li>
+                    <li><a href="./contact">Contact</a></li>
+                </ul>
+                <a class="btn btn-vert" href="./boutique">
+                    <svg viewBox="0 0 101.76 119.19" fill="none" stroke="currentColor" stroke-width="8"
+                        aria-hidden="true" focusable="false">
+                        <rect x="4" y="31.72" width="93.76" height="83.47" rx="10.88"></rect>
+                        <path d="M27.58,42.18v-14.88c0-12.78,10.52-23.3,23.3-23.3,12.78,0,23.29,10.52,23.3,23.3v14.88"
+                            stroke-linecap="round"></path>
+                    </svg>
+                    <span>Boutique</span>
+                </a>
+
+                <button class="menu-burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        aria-hidden="true" focusable="false">
+                        <path d="M3 6h18M3 12h18M3 18h18"></path>
+                    </svg>
+                </button>
+            </div>
+
+
+        </nav>
+
+        <div id="menu-mobile" class="menu-mobile" data-ouvert="false" hidden="">
+            <ul>
+                <li><a aria-current="page" href="./">Accueil</a></li>
+                <li><a href="./a-propos">À propos</a></li>
+                <li><a href="./evenements">Événements</a></li>
+                <li><a href="./contact">Contact</a></li>
+                <li><a href="./boutique">Boutique</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="tete">
+                <div>
+                    <h1>
+                        BDE <span class="mmi">MMI</span><br>
+                        IUT <span>LAVAL</span>
+                    </h1>
+                    <img class="iut" src="./assets/visuels/le-mans-universite.webp" alt="logo université du mans">
+                    <p class="desc">Nous sommes l'équipe qui rythme votre quotidien étudiant !</p>
+                    <div class="btns">
+                        <a class="btn btn-vert" href="./evenements.html">
+                            <svg id="Calque_2" data-name="Calque 2" xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 91.85 95.17">
+                                <defs>
+                                    <style>
+                                        .f1 {
+                                            fill: none;
+                                            stroke: var(--bleu);
+                                            stroke-linecap: round;
+                                            stroke-linejoin: round;
+                                            stroke-width: 8px;
+                                        }
+                                    </style>
+                                </defs>
+                                <g id="Calque_1-2" data-name="Calque 1">
+                                    <g id="calendrier">
+                                        <path class="f1" d="M25.29,6.18c.59,6.33,1.19,12.66,1.78,18.99" />
+                                        <path class="f1" d="M57.73,22c-.46-6-.92-12-1.38-18" />
+                                        <path class="f1" d="M5.47,42.49c33.84-2.13,34.91-2.2,79-4.98" />
+                                        <rect class="f1" x="5.52" y="15.58" width="80.8" height="73.83" rx="12.99"
+                                            ry="12.99" transform="translate(-3.37 3.16) rotate(-3.8)" />
+                                        <circle class="f1" cx="27.34" cy="57.88" r=".27" />
+                                        <circle class="f1" cx="45.38" cy="56.2" r=".27" />
+                                        <circle class="f1" cx="63.22" cy="54.28" r=".27" />
+                                        <circle class="f1" cx="28.56" cy="73.05" r=".27" />
+                                        <circle class="f1" cx="46.2" cy="71.37" r=".27" />
+                                    </g>
+                                </g>
+                            </svg>
+                            <p>Voir les événements</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                    fill="#232323" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                    fill="#232323" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                    fill="#232323" />
+                            </svg>
+                        </a>
+                        <a class="btn btn-blanc" href="./boutique.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="var(--blanc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z" />
+                            </svg>
+                            <p>Notre Boutique</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                style="vertical-align: middle;fill: var(--blanc); overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path
+                                    d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <img src="./assets/visuels/walid-nuage.webp" alt="mascotte BDE MMI Walid">
+            </div>'                                                                                                 
+            <div class="events">
+                <div>
+                    <h2>Prochains événements</h2>
+                    <a class="btn" href="./evenements.html">
+                        <p>Voir les événements</p>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                            style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                            viewBox="0 0 1024 1024">
+                            <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                fill="#232323" />
+                            <path
+                                d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                fill="#232323" />
+                            <path
+                                d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                fill="#232323" />
+                        </svg>
+                    </a>
+                </div>
+                <ul>
+                    <li data-name="afterwork">
+                        <div>
+                            <time datetime="2026-01-23">Jeu. 23 janv.</time>
+                            <h3>Afterwork</h3>
+                            <p>Détente, boissons et bonne humeur !</p>
+                        </div>
+                        <a class="btn" href="./evenement.html?id=afterwork">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                    fill="#232323" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                    fill="#232323" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                    fill="#232323" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li data-name="soiree-mmi">
+                        <div>
+                            <time datetime="2026-02-14">Ven. 14 fév.</time>
+                            <h3>Soirée MMI</h3>
+                            <p>La soirée de la promo !</p>
+                        </div>
+                        <a class="btn" href="./evenement.html?id=soiree-mmi">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                    fill="#232323" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                    fill="#232323" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                    fill="#232323" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li data-name="WEI">
+                        <div>
+                            <time datetime="2025-10-11">11 - 13 oct.</time>
+                            <h3>WEI 2025</h3>
+                            <p>Le week-end d'intégration !</p>
+                        </div>
+                        <a class="btn" href="./evenement.html?id=wei">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon"
+                                style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                    fill="#232323" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                    fill="#232323" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                    fill="#232323" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+
+    </main>
+</body>
+
+</html>
