@@ -102,6 +102,91 @@ nav ul li:hover {
     color: var(--accent);
 }
 
+/* trait qui glisse sous le lien survolé (placé par js/menu.js) ; au repos : un point sous la page courante */
+nav ul {
+    position: relative;
+}
+
+.nav-trait {
+    position: absolute;
+    top: calc(100% + .25rem);
+    left: 0;
+    width: var(--w, 0);
+    height: var(--h, 3px);
+    border-radius: 999px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateX(var(--x, 0));
+    transition: transform .35s ease-in-out, width .35s ease-in-out, height .35s ease-in-out, opacity .25s ease-in-out;
+    pointer-events: none;
+}
+
+/* icône burger -> croix : les 3 traits se transforment (l'état vient de aria-expanded) */
+.menu-burger path {
+    transform-box: view-box;
+    transition: transform .35s ease-in-out, opacity .2s ease-in-out;
+}
+
+.menu-burger path:nth-child(1) { transform-origin: 12px 6px; }
+.menu-burger path:nth-child(2) { transform-origin: 12px 12px; }
+.menu-burger path:nth-child(3) { transform-origin: 12px 18px; }
+
+.menu-burger[aria-expanded="true"] path:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-burger[aria-expanded="true"] path:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-burger[aria-expanded="true"] path:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* menu burger : panneau sous la barre */
+.menu-mobile {
+    margin-top: .6rem;
+    padding: 1rem;
+    border-radius: 2rem;
+    background: var(--blanc);
+    color: var(--bleu);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(-.6rem);
+    transition: opacity .3s ease-in-out, transform .3s ease-in-out;
+}
+
+.menu-mobile[data-ouvert="true"] {
+    opacity: 1;
+    transform: none;
+}
+
+.menu-mobile ul {
+    display: grid;
+    gap: .3rem;
+    list-style: none;
+}
+
+.menu-mobile a {
+    display: block;
+    padding: .7rem 1.1rem;
+    border-radius: 999px;
+    font-size: 1.25rem;
+    transition: background .3s ease-in-out, color .3s ease-in-out;
+}
+
+.menu-mobile a:hover {
+    background: #012b5e14;
+}
+
+.menu-mobile a:focus-visible,
+.menu-burger:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* "Boutique" en dernier, comme le bouton vert de la barre */
+.menu-mobile li:last-child a {
+    margin-top: .4rem;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font-weight: 600;
+    text-align: center;
+}
+
 .btn {
     display: flex;
     align-items: center;
@@ -457,7 +542,9 @@ h1::after {
 
 nav [aria-current="page"],
 .menu-mobile [aria-current="page"] {
-    color: var(--accent);
+    background: #41f69944;
+    color: var(--bleu);
+    font-weight: 600;
 }
 
 /* le bouton vert "Boutique" garde son texte bleu quand on est sur la boutique */
@@ -469,12 +556,16 @@ nav .btn[aria-current="page"] {
    Page À propos
 -------------------- */
 
-/* fond des pages longues : haut + bas du décor, raccord bleu au milieu */
+/* fond des pages plus hautes que bg.png : bg2_Top en haut, bg2_Bottom en bas,
+   et une couleur unie (la même que le bord des deux images) entre les deux */
 .apropos main,
 .evenements main,
-.evenement main {
+.evenement main,
+.page-boutique main,
+.page-legal main {
     background-color: #014b95;
-    background-image: url(./assets/decor/bg2_Top.png), url(./assets/decor/bg2_Bottom.png);
+    /* bg2_Top_fondu : bg2_Top dont le bas s'estompe, pour qu'on ne voie aucune cassure au raccord */
+    background-image: url(./assets/decor/bg2_Top_fondu.webp), url(./assets/decor/bg2_Bottom.png);
     background-repeat: no-repeat;
     background-size: auto;
     background-position: 70% top, 70% bottom;
@@ -2417,14 +2508,6 @@ nav .btn[aria-current="page"] {
    Page Boutique
 -------------------- */
 
-.page-boutique main {
-    background-color: #014b95;
-    background-image: url(./assets/decor/bg2_Top.png), url(./assets/decor/bg2_Bottom.png);
-    background-repeat: no-repeat;
-    background-size: auto;
-    background-position: 70% top, 70% bottom;
-}
-
 /* texte réservé aux lecteurs d'écran */
 .sr-only {
     position: absolute;
@@ -2618,7 +2701,9 @@ nav .btn[aria-current="page"] {
 }
 
 .filtres-bt button[aria-pressed="true"] {
-    border-color: transparent;
+    /* pas de bordure : on compense ses 2px dans le padding pour garder la même taille */
+    border: 0;
+    padding: calc(.3em + 2px) calc(1.1em + 2px);
     background: var(--degrade-vert);
     box-shadow: var(--shadow);
 }
@@ -2773,7 +2858,7 @@ nav .btn[aria-current="page"] {
     z-index: -1;
     /* mobile : forme douce en CSS (la forme dessinée serait trop étirée en hauteur) */
     background: var(--creme);
-    border-radius: 3rem 4.5rem 3.5rem 4rem / 3.5rem 3rem 4.5rem 3.5rem;
+    border-radius: 2.5rem;
 }
 
 .pourquoi-titre {
@@ -2896,11 +2981,6 @@ nav .btn[aria-current="page"] {
         padding: 2.4rem 2.5rem;
     }
 
-    .bt-pourquoi::before {
-        background: url(./assets/SVG/FormeBoutiqueCreme.svg) no-repeat center / 100% 100%;
-        border-radius: 0;
-    }
-
     .pourquoi-liste li {
         font-size: 1.05rem;
     }
@@ -2924,6 +3004,14 @@ nav .btn[aria-current="page"] {
 
     .bt-liste {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1400px) {
+    /* forme dessinée seulement quand le panneau est assez large (sinon elle est trop étirée) */
+    .bt-pourquoi::before {
+        background: url(./assets/SVG/FormeBoutiqueCreme.svg) no-repeat center / 100% 100%;
+        border-radius: 0;
     }
 
     .bt-pourquoi {
@@ -2955,6 +3043,112 @@ nav .btn[aria-current="page"] {
 @media (min-width: 1280px) {
     .bt-tete {
         grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+}
+
+/* --------------------
+   Page Mentions légales
+-------------------- */
+
+.legal-tete {
+    max-width: 62rem;
+    padding-block: 1rem 1.5rem;
+}
+
+.legal-tete h1 {
+    color: var(--blanc);
+    font-size: clamp(3rem, 12vw, 6rem);
+    line-height: .92;
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow), 0 4px 14px #012b5e99;
+}
+
+.legal-tete h1 span {
+    display: block;
+    width: fit-content;
+}
+
+.legal-tete h1 .vert {
+    color: var(--accent);
+}
+
+.legal-tete h1::after {
+    content: none;
+}
+
+.legal-tete p {
+    margin-top: .8rem;
+    text-shadow: var(--text-shadow);
+}
+
+/* le texte légal sur une grande carte crème, lisible */
+.legal {
+    display: grid;
+    gap: 1.8rem;
+    max-width: 62rem;
+    margin: 0 auto 3rem;
+    padding: 2rem 1.4rem;
+    border-radius: 2rem;
+    background: var(--creme);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.legal section {
+    display: grid;
+    gap: .7rem;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.legal h2 {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    line-height: 1;
+}
+
+.legal ul {
+    display: grid;
+    gap: .3rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+}
+
+.legal a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.legal a:hover {
+    color: #0a52b4;
+}
+
+.legal a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* à remplir avant la mise en ligne */
+.a-completer {
+    padding: 0 .4em;
+    border-radius: .4em;
+    background: #ffe08a;
+    font-style: normal;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .legal-tete,
+    .legal {
+        padding-inline: 3rem;
+    }
+
+    .legal {
+        width: calc(100% - 6rem);
+        padding-block: 2.8rem;
     }
 }
 
@@ -3187,7 +3381,8 @@ a.footer-lien:hover .footer-icone {
         gap: 1.5rem;
     }
 
-    .menu-burger {
+    .menu-burger,
+    .menu-mobile {
         display: none;
     }
 
