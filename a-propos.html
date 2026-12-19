@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos – BDE MMI Laval</title>
+
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./style.css">
+    <!-- favicon -->
+    <link rel="icon" href="./assets/SVG/Walid.svg" type="image/svg+xml">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Modak&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="apropos">
+    <header>
+        <nav>
+            <a href="./index.html">
+                <img src="./assets/logo/walid.svg" alt="" width="155" height="40">
+                <img src="./assets/logo/mmi.svg" alt="" width="155" height="40">
+            </a>
+
+            <div>
+                <ul>
+                    <li><a href="./index.html">Accueil</a></li>
+                    <li><a aria-current="page" href="./a-propos.html">À propos</a></li>
+                    <li><a href="./evenements.html">Événements</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <a class="btn btn-vert" href="./boutique.html">
+                    <svg viewBox="0 0 101.76 119.19" fill="none" stroke="currentColor" stroke-width="8"
+                        aria-hidden="true" focusable="false">
+                        <rect x="4" y="31.72" width="93.76" height="83.47" rx="10.88"></rect>
+                        <path d="M27.58,42.18v-14.88c0-12.78,10.52-23.3,23.3-23.3,12.78,0,23.29,10.52,23.3,23.3v14.88"
+                            stroke-linecap="round"></path>
+                    </svg>
+                    <span>Boutique</span>
+                </a>
+
+                <button class="menu-burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        aria-hidden="true" focusable="false">
+                        <path d="M3 6h18M3 12h18M3 18h18"></path>
+                    </svg>
+                </button>
+            </div>
+
+
+        </nav>
+
+        <div id="menu-mobile" class="menu-mobile" data-ouvert="false" hidden="">
+            <ul>
+                <li><a href="./index.html">Accueil</a></li>
+                <li><a aria-current="page" href="./a-propos.html">À propos</a></li>
+                <li><a href="./evenements.html">Événements</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <li><a href="./boutique.html">Boutique</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="tete">
+                <div>
+                    <h1>
+                        <span>LE</span> BDE <span class="mmi">MMI</span>
+                    </h1>
+                    <img class="iut" src="./assets/visuels/le-mans-universite.webp" alt="logo université du mans">
+                    <p class="desc">Une équipe de super-héros sans cape (mais avec des agendas bien remplis),
+                        qui se dévouent pour faire bouger le BUT MMI. On jongle entre les idées folles, les défis
+                        logistiques et les tentatives pour faire rire tout le monde, même le prof un peu sévère !</p>
+                    <div class="btns">
+                        <a class="btn btn-vert" href="./evenements.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103.85 101.17">
+                                <defs>
+                                    <style>
+                                        .cal-bandeau {
+                                            fill: #d6f6f4;
+                                        }
+
+                                        .cal-halo {
+                                            fill: var(--blanc);
+                                        }
+
+                                        .cal-trait {
+                                            fill: none;
+                                            stroke: var(--bleu);
+                                            stroke-linecap: round;
+                                            stroke-linejoin: round;
+                                            stroke-width: 8px;
+                                        }
+
+                                        .cal-fond {
+                                            fill: var(--accent);
+                                        }
+                                    </style>
+                                </defs>
+                                <g>
+                                    <path class="cal-fond"
+                                        d="M12.63,40.64h80.8v35.74c0,7.17-5.82,12.99-12.99,12.99H25.62c-7.17,0-12.99-5.82-12.99-12.99v-35.74h0Z"
+                                        transform="translate(-4.19 3.65) rotate(-3.8)" />
+                                    <path class="cal-bandeau"
+                                        d="M11.18,16.37h78.11v8.3c0,7.17-5.82,12.99-12.99,12.99H24.17c-7.17,0-12.99-5.82-12.99-12.99v-8.3h0Z"
+                                        transform="translate(102.15 50.64) rotate(176.2)" />
+                                    <path class="cal-trait" d="M11.47,42.49c33.84-2.13,34.91-2.2,79-4.98" />
+                                    <path class="cal-halo"
+                                        d="M77.7,13.81c6.78,0,12.5,5.27,12.95,12.13l3.17,47.73c.48,7.16-4.94,13.35-12.1,13.83l-54.69,3.63c-.29.02-.58.03-.87.03-6.78,0-12.5-5.27-12.95-12.13l-3.17-47.73c-.48-7.16,4.94-13.35,12.1-13.83l54.69-3.63c.29-.02.58-.03.87-.03h0ZM77.7,3.81h0c-.51,0-1.03.02-1.53.05l-54.69,3.63c-6.13.41-11.73,3.18-15.78,7.8C1.65,19.91-.36,25.83.05,31.96l3.17,47.73c.8,12.04,10.87,21.47,22.93,21.47.51,0,1.03-.02,1.54-.05l54.69-3.63c6.13-.41,11.73-3.18,15.78-7.8,4.05-4.62,6.05-10.54,5.64-16.67l-3.17-47.73c-.8-12.04-10.87-21.47-22.93-21.47h0Z" />
+                                    <rect class="cal-trait" x="11.52" y="15.58" width="80.8" height="73.83" rx="12.99"
+                                        ry="12.99" transform="translate(-3.36 3.55) rotate(-3.8)" />
+                                    <path class="cal-trait" d="M31.29,6.18c.59,6.33,1.19,12.66,1.78,18.99" />
+                                    <path class="cal-trait" d="M63.73,22c-.46-6-.92-12-1.38-18" />
+                                    <circle class="cal-trait" cx="33.35" cy="57.88" r=".27" />
+                                    <circle class="cal-trait" cx="51.38" cy="56.2" r=".27" />
+                                    <circle class="cal-trait" cx="69.22" cy="54.28" r=".27" />
+                                    <circle class="cal-trait" cx="34.56" cy="73.05" r=".27" />
+                                    <circle class="cal-trait" cx="52.2" cy="71.37" r=".27" />
+                                </g>
+                            </svg>
+                            <p>Voir nos évènements</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon fleche"
+                                style="vertical-align: middle;fill: var(--bleu);overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z"
+                                    fill="#232323" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z"
+                                    fill="#232323" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z"
+                                    fill="#232323" />
+                            </svg>
+                        </a>
+                        <a class="btn btn-blanc" href="./boutique.html">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="var(--blanc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z" />
+                            </svg>
+                            <p>Notre Boutique</p>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon fleche"
+                                style="vertical-align: middle;fill: var(--blanc); overflow: hidden;" version="1.1"
+                                viewBox="0 0 1024 1024">
+                                <path
+                                    d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" />
+                                <path
+                                    d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" />
+                                <path
+                                    d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <img src="./assets/visuels/walid-nuage.webp" alt="mascotte BDE MMI Walid">
+            </div>
+            <div class="mission">
+                <div class="mission-texte">
+                    <h2>Notre mission</h2>
+                    <p>Transformer les moments ordinaires en souvenirs extraordinaires ! On organise des événements,
+                        on soutient vos projets et on fait vivre une vraie vie de promo, conviviale, créative et
+                        ouverte à tous.</p>
+                </div>
+                <ul class="mission-piliers">
+                    <li>
+                        <img src="./assets/SVG/calendrier.svg" alt="" width="56" height="58">
+                        <span>Événements toute l'année</span>
+                    </li>
+                    <li>
+                        <img src="./assets/SVG/Fusee.svg" alt="" width="56" height="58">
+                        <span>Projets étudiants</span>
+                    </li>
+                    <li>
+                        <img src="./assets/SVG/Groupe.svg" alt="" width="64" height="48">
+                        <span>Vie de promo &amp; entraide</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="equipe" id="equipe">
+            <div class="equipe-titre">
+                <h2 class="titre-section">Notre <span>équipe</span></h2>
+                <img class="equipe-mot" src="./assets/SVG/equipeTxt.svg" alt="La crew du BDE MMI !" width="471" height="153">
+            </div>
+            <div class="equipe-liste">
+            <ul>
+                <li class="president">
+                    <figure>
+                        <img src="./assets/equipe/morgane.webp" alt="Portrait de Morgane Salmon" width="800" height="800" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/morgane-fun.webp" alt="" width="800" height="800" loading="lazy">
+                    </figure>
+                    <div class="identite">
+                        <h3>Morgane Salmon</h3>
+                        <p class="role">Présidente</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/eclair.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/emma.webp" alt="Portrait de Emma Georgeault" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/emma-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Emma Georgeault</h3>
+                    <p class="role">Vice-présidente</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/Ordinateur.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/steeve.webp" alt="Portrait de Steeve Mauprivez" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/steeve-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Steeve Mauprivez</h3>
+                    <p class="role">Trésorier / Développeur web</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/envoyer.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/maelys.webp" alt="Portrait de Maëlys Crespel" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/maelys-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Maëlys Crespel</h3>
+                    <p class="role">Secrétaire</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/megaphone.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/justine.webp" alt="Portrait de Justine Cerisier" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/justine-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Justine Cerisier</h3>
+                    <p class="role">Chargée de communication</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/etoile2.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/silouane.webp" alt="Portrait de Silouane Bertaud" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/silouane-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Silouane Bertaud</h3>
+                    <p class="role">Chargé de relations externes</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/appareilPhoto.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/willy.webp" alt="Portrait de Willy Lecenne" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/willy-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Willy Lecenne</h3>
+                    <p class="role">Photographe</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/play.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/leo.webp" alt="Portrait de Léo Loinard" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/leo-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Léo Loinard</h3>
+                    <p class="role">Vidéaste</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/galerie.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/eliot.webp" alt="Portrait de Eliot Chataigner" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/eliot-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Eliot Chataigner</h3>
+                    <p class="role">Graphiste</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/Groupe.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/romane.webp" alt="Portrait de Romane Guillard" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/romane-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Romane Guillard</h3>
+                    <p class="role">Doyenne</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/Groupe.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/floriane.webp" alt="Portrait de Floriane Louis" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/floriane-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Floriane Louis</h3>
+                    <p class="role">Doyenne</p>
+                </li>
+                <li>
+                    <span class="badge"><img src="./assets/SVG/Groupe.svg" alt="" width="24" height="24"></span>
+                    <figure>
+                        <img src="./assets/equipe/olivia.webp" alt="Portrait de Olivia Dinga" width="480" height="480" loading="lazy">
+                        <img class="photo-fun" src="./assets/equipe/olivia-fun.webp" alt="" width="480" height="480" loading="lazy">
+                    </figure>
+                    <h3>Olivia Dinga</h3>
+                    <p class="role">Doyenne</p>
+                </li>
+            </ul>
+            </div>
+        </section>
+
+        <section class="presentation">
+            <div class="presentation-contenu">
+                <h2 class="titre-nuage">Vidéo de <span>présentation</span></h2>
+                <video controls preload="metadata" playsinline>
+                    <source src="./assets/video/equipe.webm" type="video/webm">
+                    <p>Votre navigateur ne lit pas cette vidéo.
+                        <a href="./assets/video/equipe.webm">Télécharger la vidéo de présentation</a>.</p>
+                </video>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-contenu">
+            <div class="footer-marque">
+                <a class="footer-logos" href="./index.html" aria-label="BDE MMI – Accueil">
+                    <img src="./assets/logo/walid.svg" alt="" width="155" height="40">
+                    <img src="./assets/logo/mmi.svg" alt="" width="155" height="40">
+                </a>
+                <p>Nous sommes l'équipe qui rythme votre quotidien étudiant !</p>
+                <img class="footer-univ" src="./assets/visuels/le-mans-universite.webp" alt="Le Mans Université"
+                    width="440" height="119">
+            </div>
+
+            <div class="footer-colonne footer-liens">
+                <h2>Découvrir</h2>
+                <ul>
+                    <li><a href="./index.html">Accueil</a></li>
+                    <li><a href="./a-propos.html">À propos</a></li>
+                    <li><a href="./evenements.html">Événements</a></li>
+                    <li><a href="./boutique.html">Boutique</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./mentions-legales.html">Mentions Légales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-colonne footer-contact">
+                <h2>Nous contacter</h2>
+                <ul>
+                    <li>
+                        <a class="footer-lien" href="mailto:bde.mmilaval@gmail.com">
+                            <span class="footer-icone">
+                                <svg viewBox="0 0 666.67 533.33" fill="none" stroke="currentColor" stroke-width="66.67"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <polyline points="66.67 90 333.33 286.67 600 90" />
+                                    <rect x="33.33" y="33.33" width="600" height="466.67" rx="66.67" ry="66.67" />
+                                </svg>
+                            </span>
+                            bde.mmilaval<wbr>@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-lien" href="https://www.instagram.com/bdemmilaval/" target="_blank"
+                            rel="noopener">
+                            <span class="footer-icone">
+                                <svg viewBox="0 0 103.61 103.61" fill="currentColor" aria-hidden="true"
+                                    focusable="false">
+                                    <path
+                                        d="M85.68,24.16h0c0,3.44-2.78,6.22-6.22,6.22s-6.22-2.78-6.22-6.22,2.78-6.22,6.22-6.22h0c3.43,0,6.21,2.78,6.22,6.21h0ZM51.81,69.08c-9.54,0-17.27-7.73-17.27-17.27s7.73-17.27,17.27-17.27,17.27,7.73,17.27,17.27h0c0,9.54-7.73,17.27-17.26,17.27h0ZM51.81,25.21h0c-14.69,0-26.6,11.91-26.6,26.6s11.91,26.6,26.6,26.6,26.6-11.91,26.6-26.6h0c0-14.69-11.91-26.6-26.6-26.6h0,0ZM51.81,9.33c13.83,0,15.48.07,20.94.31,3.47.04,6.76.7,9.81,1.86l-.2-.07c4.54,1.77,8.06,5.29,9.79,9.71l.04.12c1.09,2.85,1.74,6.15,1.78,9.6v.02c.25,5.47.3,7.11.3,20.94s-.07,15.48-.32,20.94c-.07,3.47-.73,6.76-1.88,9.81l.07-.2c-.89,2.34-2.21,4.33-3.88,5.96h0c-1.63,1.68-3.62,3-5.85,3.83l-.11.04c-2.86,1.09-6.17,1.74-9.63,1.78h-.02c-5.5.25-7.12.3-20.98.3s-15.48-.07-20.98-.32c-3.48-.07-6.79-.73-9.86-1.88l.2.07c-2.34-.88-4.33-2.2-5.95-3.88h0c-1.69-1.63-3.02-3.62-3.85-5.85l-.03-.11c-1.09-2.86-1.75-6.17-1.81-9.62v-.03c-.19-5.44-.26-7.12-.26-20.91s.07-15.48.26-20.99c.07-3.48.72-6.79,1.88-9.85l-.07.2c.85-2.35,2.18-4.34,3.88-5.96h0c1.62-1.71,3.61-3.03,5.85-3.85l.11-.03c2.84-1.1,6.13-1.76,9.56-1.82h.02c5.5-.19,7.12-.26,20.98-.26l.19.12ZM51.81,0C37.73,0,35.98.07,30.45.31c-4.54.1-8.85.97-12.84,2.5l.26-.09c-3.59,1.37-6.65,3.41-9.18,5.97h0c-2.57,2.53-4.61,5.59-5.92,9.01l-.06.17C1.28,21.6.4,25.91.31,30.41v.04c-.26,5.53-.31,7.28-.31,21.36s.07,15.83.31,21.36c.1,4.54.97,8.85,2.5,12.84l-.09-.26c2.75,6.98,8.17,12.4,14.97,15.09l.18.06c3.72,1.43,8.04,2.31,12.53,2.41h.04c5.53.26,7.28.31,21.36.31s15.83-.07,21.36-.31c4.54-.1,8.85-.97,12.84-2.5l-.26.09c6.98-2.75,12.4-8.17,15.09-14.97l.06-.18c1.44-3.72,2.31-8.04,2.41-12.53v-.04c.26-5.53.31-7.28.31-21.36s-.07-15.83-.31-21.36c-.1-4.54-.97-8.85-2.5-12.84l.09.26c-1.37-3.59-3.41-6.65-5.97-9.18h0c-2.52-2.58-5.59-4.61-9.01-5.92l-.17-.06c-3.72-1.44-8.04-2.31-12.53-2.41h-.04c-5.53-.26-7.28-.31-21.36-.31h0Z" />
+                                </svg>
+                            </span>
+                            @bdemmilaval
+                        </a>
+                    </li>
+                    <li>
+                        <address>
+                            <a class="footer-lien" target="_blank" rel="noopener"
+                                href="https://www.google.com/maps/search/?api=1&query=54+rue+des+Docteurs+Calmette+et+Guerin+Laval">
+                                <span class="footer-icone">
+                                    <svg viewBox="0 0 362.13 362.13" fill="currentColor" aria-hidden="true"
+                                        focusable="false">
+                                        <path
+                                            d="m181.065,0c-75.532,0-136.981,61.45-136.981,136.981 0,31.155 21.475,76.714 63.827,135.411 30.619,42.436 60.744,75.965 62.011,77.372l11.144,12.367 11.144-12.367c1.267-1.406 31.392-34.936 62.011-77.372 42.352-58.697 63.827-104.255 63.827-135.411-0.001-75.531-61.451-136.981-136.983-136.981zm0,316.958c-37.733-44.112-106.981-134.472-106.981-179.977 0-58.989 47.991-106.981 106.981-106.981s106.981,47.992 106.981,106.981c0.001,45.505-69.248,135.865-106.981,179.977z" />
+                                        <circle cx="181.065" cy="136.982" r="49.696" />
+                                    </svg>
+                                </span>
+                                54 rue des Docteurs Calmette et Guerin
+                            </a>
+                        </address>
+                    </li>
+                </ul>
+            </div>
+
+            <p class="footer-copy">&copy; 2026 BDE MMI - IUT de Laval. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="./js/equipe.js" defer></script>
+</body>
+
+</html>

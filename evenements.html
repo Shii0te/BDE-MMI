@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements – BDE MMI Laval</title>
+
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./style.css">
+    <!-- favicon -->
+    <link rel="icon" href="./assets/SVG/Walid.svg" type="image/svg+xml">
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Modak&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="evenements">
+    <header>
+        <nav>
+            <a href="./index.html">
+                <img src="./assets/logo/walid.svg" alt="" width="155" height="40">
+                <img src="./assets/logo/mmi.svg" alt="" width="155" height="40">
+            </a>
+
+            <div>
+                <ul>
+                    <li><a href="./index.html">Accueil</a></li>
+                    <li><a href="./a-propos.html">À propos</a></li>
+                    <li><a aria-current="page" href="./evenements.html">Événements</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <a class="btn btn-vert" href="./boutique.html">
+                    <svg viewBox="0 0 101.76 119.19" fill="none" stroke="currentColor" stroke-width="8"
+                        aria-hidden="true" focusable="false">
+                        <rect x="4" y="31.72" width="93.76" height="83.47" rx="10.88"></rect>
+                        <path d="M27.58,42.18v-14.88c0-12.78,10.52-23.3,23.3-23.3,12.78,0,23.29,10.52,23.3,23.3v14.88"
+                            stroke-linecap="round"></path>
+                    </svg>
+                    <span>Boutique</span>
+                </a>
+
+                <button class="menu-burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        aria-hidden="true" focusable="false">
+                        <path d="M3 6h18M3 12h18M3 18h18"></path>
+                    </svg>
+                </button>
+            </div>
+
+
+        </nav>
+
+        <div id="menu-mobile" class="menu-mobile" data-ouvert="false" hidden="">
+            <ul>
+                <li><a href="./index.html">Accueil</a></li>
+                <li><a href="./a-propos.html">À propos</a></li>
+                <li><a aria-current="page" href="./evenements.html">Événements</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <li><a href="./boutique.html">Boutique</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- icône flèche réutilisée dans toute la page -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <symbol id="ico-fleche" viewBox="0 0 1024 1024">
+                <path fill="currentColor" d="M810.624 473.6a38.4 38.4 0 1 1 0 76.8H213.312a38.4 38.4 0 1 1 0-76.8h597.312z" />
+                <path fill="currentColor" d="M783.552 484.864a38.336 38.336 0 1 1 54.272 54.272l-256 256a38.336 38.336 0 1 1-54.272-54.272l256-256z" />
+                <path fill="currentColor" d="M527.552 228.864a38.336 38.336 0 0 1 54.272 0l256 256a38.336 38.336 0 1 1-54.272 54.272l-256-256a38.336 38.336 0 0 1 0-54.272z" />
+            </symbol>
+        </svg>
+
+        <section class="evt-tete">
+            <div class="evt-titre">
+                <h1>Événements</h1>
+                <p>Retrouve ici tous les événements organisés par le BDE MMI Laval 🎉</p>
+            </div>
+            <img class="evt-mascotte" src="./assets/visuels/walid-nuage-2.webp" alt="mascotte BDE MMI Walid" width="1000" height="748">
+        </section>
+
+        <section class="une">
+            <article class="une-carte" data-date="2026-02-11">
+                <span class="autocollant">À la une</span>
+                <div class="une-texte">
+                    <h2>Soirée Roadside</h2>
+                    <time class="date-une" datetime="2026-02-11">
+                        <img src="./assets/SVG/calendrierSimple.svg" alt="" width="28" height="28">
+                        11 février 2026
+                    </time>
+                    <p>La grande soirée Roadside du BDE MMI ! Ambiance, musique et bonne humeur garanties !</p>
+                    <a class="btn btn-vert" href="./evenement.html?id=soiree-roadside-2026-02-11">
+                        <p>Voir l'événement</p>
+                        <svg class="fleche"><use href="#ico-fleche"></use></svg>
+                    </a>
+                </div>
+                <figure>
+                    <img src="./assets/evenements/afterwork.webp" alt="" width="900" height="560">
+                    <img class="deco-lunettes" src="./assets/SVG/Lunette.svg" alt="" width="120" height="70">
+                    <img class="deco-disco" src="./assets/SVG/bouleDisco.svg" alt="" width="90" height="90">
+                </figure>
+            </article>
+        </section>
+
+        <section class="liste-evt">
+            <h2 class="titre-section">Tous les <span>événements</span></h2>
+            <div class="filtres" role="group" aria-label="Filtrer les événements">
+                <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+                <button type="button" data-filtre="avenir" aria-pressed="false">À venir</button>
+                <button type="button" data-filtre="passes" aria-pressed="false">Passés</button>
+            </div>
+            <!-- Décoration en haut à droite de chaque carte : <img class="evt-deco" src="./assets/SVG/xxx.svg" alt="">
+                 (facultatif, à choisir pour chaque événement : Couronne, TroisTraies, Manette, tente, etoile2, bouleDisco, Lunette…) -->
+            <ul class="evt-grille">
+                    <li data-date="2026-02-11">
+                        <figure>
+                            <img src="./assets/evenements/afterwork.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2026-02-11">11 févr. 2026</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/Couronne.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=soiree-roadside-2026-02-11">Soirée Roadside</a></h3>
+                            <p>La grande soirée du BDE MMI !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-10-17">
+                        <figure style="--pos: 50% 0%">
+                            <img src="./assets/evenements/wei-2025.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-10-17">17 oct. 2025</time>
+                        </figure>
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=wei-2025-10-17">WEI 2025</a></h3>
+                            <p>Le week-end d'intégration !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-09-30">
+                        <figure style="--pos: 50% 30%">
+                            <img src="./assets/evenements/afterwork-30-sept.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-09-30">30 sept. 2025</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/TroisTraies.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=soiree-after-work-2025-09-30">Soirée After Work</a></h3>
+                            <p>Vente de Sex on the beach et Blue Lagoon !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-09-23">
+                        <figure>
+                            <img src="./assets/evenements/parrainage.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-09-23">23 sept. 2025</time>
+                        </figure>
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=soiree-parrain-marraine-2025-09-23">Soirée parrain-marraine 2025</a></h3>
+                            <p>La soirée des binômes !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-09-17">
+                        <figure>
+                            <img src="./assets/evenements/afterwork-17-sept.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-09-17">17 sept. 2025</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/TroisTraies.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=soiree-after-work-2025-09-17">Soirée After Work</a></h3>
+                            <p>Vente et Sex on the beach et punch !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-09-03">
+                        <figure>
+                            <img src="./assets/evenements/afterwork-3-sept.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-09-03">3 sept. 2025</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/TroisTraies.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=soiree-after-work-2025-09-03">Soirée After Work</a></h3>
+                            <p>On se retrouve pour l'afterwork !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-01-23">
+                        <figure style="--pos: 50% 40%">
+                            <img src="./assets/evenements/walids-2025.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-01-23">23 janv. 2025</time>
+                        </figure>
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=ceremonie-des-walids-2025-01-23">Cérémonie des Walids 2025</a></h3>
+                            <p>La remise des Walids !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2025-01-14">
+                        <figure style="--pos: 50% 0%">
+                            <img src="./assets/evenements/mmi-x-gb.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2025-01-14">14 janv. 2025</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/Manette.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=mmi-x-gb-2025-01-14">MMI x GB</a></h3>
+                            <p>Un événement en collab' avec Génie Biologique !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+                    <li data-date="2024-09-18">
+                        <figure>
+                            <img src="./assets/evenements/wei.webp" alt="" width="900" height="560" loading="lazy">
+                            <time class="pastille" datetime="2024-09-18">18 sept. 2024</time>
+                        </figure>
+                        <img class="evt-deco" src="./assets/SVG/tente.svg" alt="" width="48" height="48">
+                        <div class="evt-texte">
+                            <h3><a href="./evenement.html?id=wei-2024-09-18">WEI 2024</a></h3>
+                            <p>Le week-end d'intégration de la promo 2024 !</p>
+                        </div>
+                        <span class="rond" aria-hidden="true"><svg><use href="#ico-fleche"></use></svg></span>
+                    </li>
+            </ul>
+            <p class="evt-vide" hidden>Aucun événement edans cette catégorie pour le moment.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-contenu">
+            <div class="footer-marque">
+                <a class="footer-logos" href="./index.html" aria-label="BDE MMI – Accueil">
+                    <img src="./assets/logo/walid.svg" alt="" width="155" height="40">
+                    <img src="./assets/logo/mmi.svg" alt="" width="155" height="40">
+                </a>
+                <p>Nous sommes l'équipe qui rythme votre quotidien étudiant !</p>
+                <img class="footer-univ" src="./assets/visuels/le-mans-universite.webp" alt="Le Mans Université"
+                    width="440" height="119">
+            </div>
+
+            <div class="footer-colonne footer-liens">
+                <h2>Découvrir</h2>
+                <ul>
+                    <li><a href="./index.html">Accueil</a></li>
+                    <li><a href="./a-propos.html">À propos</a></li>
+                    <li><a href="./evenements.html">Événements</a></li>
+                    <li><a href="./boutique.html">Boutique</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./mentions-legales.html">Mentions Légales</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-colonne footer-contact">
+                <h2>Nous contacter</h2>
+                <ul>
+                    <li>
+                        <a class="footer-lien" href="mailto:bde.mmilaval@gmail.com">
+                            <span class="footer-icone">
+                                <svg viewBox="0 0 666.67 533.33" fill="none" stroke="currentColor" stroke-width="66.67"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <polyline points="66.67 90 333.33 286.67 600 90" />
+                                    <rect x="33.33" y="33.33" width="600" height="466.67" rx="66.67" ry="66.67" />
+                                </svg>
+                            </span>
+                            bde.mmilaval<wbr>@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a class="footer-lien" href="https://www.instagram.com/bdemmilaval/" target="_blank"
+                            rel="noopener">
+                            <span class="footer-icone">
+                                <svg viewBox="0 0 103.61 103.61" fill="currentColor" aria-hidden="true"
+                                    focusable="false">
+                                    <path
+                                        d="M85.68,24.16h0c0,3.44-2.78,6.22-6.22,6.22s-6.22-2.78-6.22-6.22,2.78-6.22,6.22-6.22h0c3.43,0,6.21,2.78,6.22,6.21h0ZM51.81,69.08c-9.54,0-17.27-7.73-17.27-17.27s7.73-17.27,17.27-17.27,17.27,7.73,17.27,17.27h0c0,9.54-7.73,17.27-17.26,17.27h0ZM51.81,25.21h0c-14.69,0-26.6,11.91-26.6,26.6s11.91,26.6,26.6,26.6,26.6-11.91,26.6-26.6h0c0-14.69-11.91-26.6-26.6-26.6h0,0ZM51.81,9.33c13.83,0,15.48.07,20.94.31,3.47.04,6.76.7,9.81,1.86l-.2-.07c4.54,1.77,8.06,5.29,9.79,9.71l.04.12c1.09,2.85,1.74,6.15,1.78,9.6v.02c.25,5.47.3,7.11.3,20.94s-.07,15.48-.32,20.94c-.07,3.47-.73,6.76-1.88,9.81l.07-.2c-.89,2.34-2.21,4.33-3.88,5.96h0c-1.63,1.68-3.62,3-5.85,3.83l-.11.04c-2.86,1.09-6.17,1.74-9.63,1.78h-.02c-5.5.25-7.12.3-20.98.3s-15.48-.07-20.98-.32c-3.48-.07-6.79-.73-9.86-1.88l.2.07c-2.34-.88-4.33-2.2-5.95-3.88h0c-1.69-1.63-3.02-3.62-3.85-5.85l-.03-.11c-1.09-2.86-1.75-6.17-1.81-9.62v-.03c-.19-5.44-.26-7.12-.26-20.91s.07-15.48.26-20.99c.07-3.48.72-6.79,1.88-9.85l-.07.2c.85-2.35,2.18-4.34,3.88-5.96h0c1.62-1.71,3.61-3.03,5.85-3.85l.11-.03c2.84-1.1,6.13-1.76,9.56-1.82h.02c5.5-.19,7.12-.26,20.98-.26l.19.12ZM51.81,0C37.73,0,35.98.07,30.45.31c-4.54.1-8.85.97-12.84,2.5l.26-.09c-3.59,1.37-6.65,3.41-9.18,5.97h0c-2.57,2.53-4.61,5.59-5.92,9.01l-.06.17C1.28,21.6.4,25.91.31,30.41v.04c-.26,5.53-.31,7.28-.31,21.36s.07,15.83.31,21.36c.1,4.54.97,8.85,2.5,12.84l-.09-.26c2.75,6.98,8.17,12.4,14.97,15.09l.18.06c3.72,1.43,8.04,2.31,12.53,2.41h.04c5.53.26,7.28.31,21.36.31s15.83-.07,21.36-.31c4.54-.1,8.85-.97,12.84-2.5l-.26.09c6.98-2.75,12.4-8.17,15.09-14.97l.06-.18c1.44-3.72,2.31-8.04,2.41-12.53v-.04c.26-5.53.31-7.28.31-21.36s-.07-15.83-.31-21.36c-.1-4.54-.97-8.85-2.5-12.84l.09.26c-1.37-3.59-3.41-6.65-5.97-9.18h0c-2.52-2.58-5.59-4.61-9.01-5.92l-.17-.06c-3.72-1.44-8.04-2.31-12.53-2.41h-.04c-5.53-.26-7.28-.31-21.36-.31h0Z" />
+                                </svg>
+                            </span>
+                            @bdemmilaval
+                        </a>
+                    </li>
+                    <li>
+                        <address>
+                            <a class="footer-lien" target="_blank" rel="noopener"
+                                href="https://www.google.com/maps/search/?api=1&query=54+rue+des+Docteurs+Calmette+et+Guerin+Laval">
+                                <span class="footer-icone">
+                                    <svg viewBox="0 0 362.13 362.13" fill="currentColor" aria-hidden="true"
+                                        focusable="false">
+                                        <path
+                                            d="m181.065,0c-75.532,0-136.981,61.45-136.981,136.981 0,31.155 21.475,76.714 63.827,135.411 30.619,42.436 60.744,75.965 62.011,77.372l11.144,12.367 11.144-12.367c1.267-1.406 31.392-34.936 62.011-77.372 42.352-58.697 63.827-104.255 63.827-135.411-0.001-75.531-61.451-136.981-136.983-136.981zm0,316.958c-37.733-44.112-106.981-134.472-106.981-179.977 0-58.989 47.991-106.981 106.981-106.981s106.981,47.992 106.981,106.981c0.001,45.505-69.248,135.865-106.981,179.977z" />
+                                        <circle cx="181.065" cy="136.982" r="49.696" />
+                                    </svg>
+                                </span>
+                                54 rue des Docteurs Calmette et Guerin
+                            </a>
+                        </address>
+                    </li>
+                </ul>
+            </div>
+
+            <p class="footer-copy">&copy; 2026 BDE MMI - IUT de Laval. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <script src="./js/evenements.js" defer></script>
+</body>
+
+</html>

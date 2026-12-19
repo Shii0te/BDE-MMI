@@ -18,7 +18,6 @@
     --shadow: 0 2px 6px #01173359, inset 0 1px 0 #fff6;
     --text-shadow: 0 2px 6px #01173359, 0 1px 0 #fff6;
     --drop-shadow: drop-shadow(0 1px 0 #fff6) drop-shadow(0 2px 3px #01173359);
-
 }
 
 body {
@@ -119,16 +118,20 @@ nav ul li:hover {
 
 }
 
-.btn svg {
+svg {
     width: 1.2em;
     height: 1.2em;
     flex-shrink: 0;
-    /* l'icône ne se fait jamais écraser */
+
+}
+
+.btn svg:not(.fleche) {
+    transform: rotate(-10deg);
+
 }
 
 .btn p {
     white-space: nowrap;
-    /* le texte reste sur une seule ligne */
 }
 
 nav .btn {
@@ -171,23 +174,33 @@ nav .btn {
 -------------------- */
 
 main {
-    padding: 6rem 0 0;
+    overflow-x: clip;
+    /* une décoration qui dépasse ne crée pas de défilement horizontal */
+    padding: 6rem 0;
     min-height: 100vh;
     background: url(./assets/decor/bg.png) no-repeat;
-    background-position-x: right -500px;
+    /* mobile : l'image couvre toute la hauteur de la page (sinon elle s'arrête net) */
+    background-size: cover;
+    background-position: 70% top;
 }
 
-.hero {
-    margin: 1rem;
+section {
+    padding: 1rem;
+    max-width: 1600px;
+    margin: auto;
 }
 
 .tete {
+    --m: 300px;
+    /* taille de la mascotte */
     display: flex;
     flex-direction: column;
     margin: 1rem 0;
 }
 
-.tete div {
+.tete>div {
+    position: relative;
+    /* repère des décorations : son bord droit = bord gauche de la mascotte */
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -218,14 +231,15 @@ h1::after {
 }
 
 .mmi {
+    position: relative;
     width: fit-content;
 }
 
 .mmi::after {
     content: "";
     position: absolute;
-    right: .6em;
-    top: -.15em;
+    right: -0.4em;
+    top: 0;
     width: .5em;
     aspect-ratio: 1 / 1;
     background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
@@ -271,9 +285,12 @@ h1::after {
 .iut {
     width: 10rem;
 }
-.btns{
+
+.btns {
     display: flex;
-    
+    gap: 1rem;
+    justify-content: start;
+    flex-wrap: wrap;
 }
 
 .btn-blanc {
@@ -283,64 +300,2835 @@ h1::after {
 
 .tete>img {
     display: none;
+    z-index: 999;
+    position: relative;
 }
 
 .hero p {
     text-shadow: var(--text-shadow);
+    max-width: 600px;
 }
 
 .events {
+    position: relative;
     background-color: var(--blanc);
     color: var(--bleu);
     padding: 1.5rem;
     border-radius: 40px;
-    gap: 1rem;
 
+    max-width: 1250px;
+    margin: auto;
+}
+
+.events::before {
+    content: "";
+    position: absolute;
+    left: -11em;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/visuels/photoWalid.png) no-repeat center / contain;
+    pointer-events: none;
+
+}
+
+.events h2 {
+    font-size: 2.5rem;
+    margin: 1rem;
+}
+
+.events ul {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0 0;
+
+    color: var(--blanc);
+
+
+}
+
+.events>div {
+    display: flex;
+    flex-direction: column;
 }
 
 .events .btn {
     border: 3px solid var(--bleu);
 }
 
+.events ul .btn {
+    border: none;
+}
+
+.events li>.btn {
+    align-self: flex-end;
+    /* en bas à droite de la carte */
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    /* rond */
+    padding: .6em;
+    background: var(--blanc);
+    color: var(--bleu);
+    border: none;
+}
+
+.events .fleche path {
+    fill: inherit;
+    /* la flèche reprend le bleu du svg */
+}
+
 .events li {
+    position: relative;
+    /* repère du lien étiré */
     list-style: none;
 
     display: flex;
     justify-content: space-between;
     padding: 1rem;
+    border-radius: 24px;
+    min-height: 12rem;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.events li .btn {
-    aspect-ratio: 1/1;
+.events li time {
+    margin-bottom: auto;
+}
+
+/* toute la carte est cliquable : le lien du titre est étiré sur la carte */
+.events h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.events h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* la flèche est décorative : elle laisse passer le clic vers le lien */
+.events li>.btn {
+    pointer-events: none;
+}
+
+/* même effet de survol qu'avant, déclenché par la carte entière */
+.events li:hover>.btn {
+    transform: scale(1.05);
+}
+
+/* focus clavier visible sur toute la carte */
+.events li:has(a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.events [data-name=afterwork] {
+    background-image: url(./assets/evenements/afterwork.webp);
+}
+
+.events [data-name=soiree-mmi] {
+    background-image: url(./assets/evenements/parrainage.webp);
+}
+
+.events [data-name=WEI] {
+    background-image: url(./assets/evenements/wei.webp);
+}
+
+.events h3 {
+    font-size: 2rem;
+}
+
+.events li div {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: .5rem;
+}
+
+/* --------------------
+   Page courante (menu)
+-------------------- */
+
+nav [aria-current="page"],
+.menu-mobile [aria-current="page"] {
+    color: var(--accent);
+}
+
+/* le bouton vert "Boutique" garde son texte bleu quand on est sur la boutique */
+nav .btn[aria-current="page"] {
+    color: var(--bleu);
+}
+
+/* --------------------
+   Page À propos
+-------------------- */
+
+/* fond des pages longues : haut + bas du décor, raccord bleu au milieu */
+.apropos main,
+.evenements main,
+.evenement main {
+    background-color: #014b95;
+    background-image: url(./assets/decor/bg2_Top.png), url(./assets/decor/bg2_Bottom.png);
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: 70% top, 70% bottom;
+}
+
+/* titres de section posés sur le fond bleu */
+/* titres de section : mot en blanc, mot clé en vert souligné, 3 traits en haut à droite */
+.titre-section {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 1rem;
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--blanc);
+    text-shadow: var(--text-shadow), 0 2px 10px #012b5eb3;
+}
+
+.titre-section span {
+    position: relative;
+    color: var(--accent);
+}
+
+.titre-section span::after {
+    content: "";
+    position: absolute;
+    left: -.02em;
+    right: -.02em;
+    bottom: -.12em;
+    height: .22em;
+    background: url(./assets/SVG/Traie.svg) no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+.titre-section span::before {
+    content: "";
+    position: absolute;
+    top: -.2em;
+    right: -.55em;
+    width: .45em;
+    aspect-ratio: 53.63 / 78.68;
+    background: url(./assets/SVG/TroisTraies.svg) no-repeat center / contain;
+    filter: brightness(0) invert(1);
+    pointer-events: none;
+}
+
+.equipe,
+.presentation {
+    margin-top: 3rem;
+}
+
+/* Notre mission : carte blanche, texte à gauche, 3 piliers à droite */
+.mission {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 1250px;
+    margin: 2rem auto 0;
+    padding: 1.5rem;
+    border-radius: 40px;
+    background: var(--blanc);
+    color: var(--bleu);
+    box-shadow: 0 10px 30px #01173340;
+}
+
+.mission h2 {
+    font-size: 2.5rem;
+    margin-bottom: .75rem;
+}
+
+.hero .mission p {
+    text-shadow: none;
+    max-width: none;
+}
+
+.mission-piliers {
+    display: grid;
+    gap: .75rem;
+    list-style: none;
+}
+
+/* cases façon sticker sur fond blanc : bleu très clair, liseré bleu, relief "bouton", léger penché */
+.mission-piliers li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1rem;
+    border: 2px solid #b9cdf5;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #f7faff, #dbe7ff);
+    color: var(--bleu);
+    box-shadow: 0 4px 0 #b9cdf5, 0 10px 16px #0117331f, inset 0 2px 0 #fff;
+    font-weight: 600;
+    line-height: 1.25;
+    transform: rotate(var(--r, 0deg));
+    transition: transform .3s ease-in-out, box-shadow .3s ease-in-out;
+}
+
+.mission-piliers li:nth-child(odd) {
+    --r: -1.5deg;
+}
+
+.mission-piliers li:nth-child(even) {
+    --r: 1.5deg;
+}
+
+.mission-piliers li:hover {
+    transform: translateY(-3px) rotate(0deg);
+    box-shadow: 0 7px 0 #b9cdf5, 0 14px 20px #01173326, inset 0 2px 0 #fff;
+}
+
+.mission-piliers img {
+    width: 2.75rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Équipe : carrousel sur mobile, grille avec la présidente en grand dès 768px */
+.equipe-titre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    margin-bottom: .5rem;
+}
+
+.equipe-titre h2 {
+    margin-bottom: 0;
+}
+
+/* texte « La crew du BDE MMI ! » + flèche : un SVG déjà dessiné */
+.equipe-mot {
+    align-self: flex-end;
+    width: 11rem;
+    height: auto;
+    margin: .75rem 1rem 0 0;
+    filter: drop-shadow(0 2px 6px #012b5eb3);
+}
+
+.equipe-liste {
+    position: relative;
+    /* mobile : le carrousel déborde jusqu'aux bords de l'écran (le padding de la section est annulé) */
+    margin-inline: -1rem;
+}
+
+.equipe ul {
+    --largeur: min(72vw, 19rem);
+    display: flex;
+    gap: 1rem;
+    /* la 1re et la dernière carte peuvent se centrer */
+    padding: 2.75rem calc((100% - var(--largeur)) / 2) 3rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+}
+
+.equipe ul::-webkit-scrollbar {
+    display: none;
+}
+
+.equipe li {
+    position: relative;
+    flex: 0 0 var(--largeur);
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    --rayon: 28px;
+    --pad: .55rem;
+    padding: var(--pad) var(--pad) 1rem;
+    border-radius: var(--rayon);
+    background: #fffaf5;
+    color: var(--bleu);
+    box-shadow: 0 6px 18px #01173333;
+    scroll-snap-align: center;
+    transform: rotate(var(--r, 0deg));
+    transition: transform .35s ease-in-out, opacity .35s ease-in-out;
+}
+
+/* mobile : les cartes voisines sont plus petites et estompées */
+@media (max-width: 767px) {
+    .equipe ul[data-carrousel] li:not(.actif) {
+        transform: scale(.92) rotate(var(--r, 0deg));
+        opacity: .85;
+    }
+}
+
+.equipe figure {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    margin-bottom: .45rem;
+    border-radius: calc(var(--rayon) - var(--pad));
+    overflow: hidden;
+    background: #e3ebff;
+}
+
+.equipe figure img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+}
+
+/* photo fun : révélée à travers la silhouette de Walid qui grandit depuis le centre
+   (silhouette pleine en data-URI : un mask-image externe est bloqué en ouvrant le fichier en file://),
+   puis un rond (--c) finit de tout remplir. Tout se referme au départ de la souris */
+@property --c {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+.equipe .photo-fun {
+    --c: 0%;
+    -webkit-mask: url("data:image/png;base64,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") no-repeat center / 0% auto,
+        radial-gradient(circle closest-side, #000 var(--c), #0000 calc(var(--c) + 1%)) no-repeat center / 160% 160%;
+    mask: url("data:image/png;base64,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") no-repeat center / 0% auto,
+        radial-gradient(circle closest-side, #000 var(--c), #0000 calc(var(--c) + 1%)) no-repeat center / 160% 160%;
+    transition: mask-size .35s ease-in, -webkit-mask-size .35s ease-in, --c .2s ease-in;
+}
+
+/* pas de survol sur téléphone : la photo fun n'apparaît qu'avec une souris */
+@media (hover: hover) {
+    .equipe li:hover .photo-fun {
+        --c: 100%;
+        -webkit-mask-size: 240% auto, 160% 160%;
+        mask-size: 240% auto, 160% 160%;
+        transition: mask-size .9s cubic-bezier(.4, 0, .3, 1), -webkit-mask-size .9s cubic-bezier(.4, 0, .3, 1),
+            --c .4s ease-out .6s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .equipe .photo-fun {
+        -webkit-mask: none;
+        mask: none;
+        opacity: 0;
+        transition: opacity .3s;
+    }
+
+    .equipe li:hover .photo-fun {
+        opacity: 1;
+    }
+}
+
+.equipe h3 {
+    padding: 0 .3rem;
+    font-size: 1.5rem;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.equipe .role {
+    padding: 0 .3rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+/* icône du rôle : juste le SVG, détouré de blanc, à cheval sur le coin */
+.badge {
+    position: absolute;
+    top: -1.25rem;
+    right: -.6rem;
+    z-index: 2;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: rotate(8deg);
+    pointer-events: none;
+}
+
+.badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter:
+        drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 3px 6px #01173366);
+}
+
+/* la présidente : cadre blanc incliné, couronne, nom dans une bulle */
+.equipe .president {
+    --r: -2deg;
+    --rayon: 32px;
+    --pad: .7rem;
+    padding: var(--pad);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+}
+
+.equipe .president::before {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    left: -.6rem;
+    z-index: 2;
+    width: 4.5rem;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
+    transform: rotate(-14deg);
+    filter: var(--drop-shadow);
+    pointer-events: none;
+}
+
+.equipe .president figure {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 18rem;
+    margin: 0;
+    border-radius: calc(var(--rayon) - var(--pad));
+}
+
+/* bulle sous la photo : le nuage dessiné (NuagePresident.svg) sert de fond au nom */
+.equipe .identite {
+    position: absolute;
+    left: -.9rem;
+    bottom: -1.5rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    width: 16rem;
+    aspect-ratio: 467 / 257;
+    padding: 13% 12% 8%;
+    background: url(./assets/SVG/NuagePresident.svg) no-repeat center / 100% 100%;
+    text-align: center;
+}
+
+.equipe .president h3 {
+    padding: 0;
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.equipe .president .role {
+    padding: .25em 1.1em;
+    border-radius: 999px;
+    background: var(--degrade-vert);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+/* flèches et barre de points du carrousel (créées par js/equipe.js) */
+.carrousel-fleche {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blanc);
+    color: var(--bleu);
+    box-shadow: 0 3px 10px #01173366;
+    cursor: pointer;
+    transition: opacity .3s;
+}
+
+.carrousel-fleche--precedent {
+    left: .25rem;
+}
+
+.carrousel-fleche--suivant {
+    right: .25rem;
+}
+
+.carrousel-points {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+    min-height: 1.75rem;
+}
+
+.carrousel-points button {
+    position: relative;
+    width: .7rem;
+    height: .7rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #ffffff66;
+    cursor: pointer;
+    transition: width .3s ease-in-out, background .3s;
+}
+
+/* zone de clic agrandie, le point reste petit */
+.carrousel-points button::after {
+    content: "";
+    position: absolute;
+    inset: -.6rem -.25rem;
+}
+
+.carrousel-points button.actif {
+    width: 1.4rem;
+    background: var(--blanc);
+}
+
+/* la couronne remplace le point uniquement quand la présidente est affichée */
+.carrousel-points .couronne.actif {
+    width: 2rem;
+    height: 1.5rem;
+    border-radius: 0;
+    background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
+    filter: var(--drop-shadow);
+}
+
+/* Vidéo de présentation : vidéo de taille raisonnable, titre dans un nuage (NuageGalerie.svg) */
+.presentation-contenu {
+    position: relative;
+    width: min(100%, 48rem);
+    margin: 2.75rem auto 0;
+}
+
+.presentation video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 5px solid var(--blanc);
+    border-radius: 28px;
+    background: #000;
+    box-shadow: 0 10px 30px #01173366;
+}
+
+.titre-nuage {
+    position: absolute;
+    top: -2.75rem;
+    left: -.5rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(17rem, 80%);
+    aspect-ratio: 213.62 / 89.56;
+    padding: 6% 9% 7%;
+    background: url(./assets/SVG/NuageGalerie.svg) no-repeat center / 100% 100%;
+    color: var(--bleu);
+    font-size: 1.65rem;
+    line-height: 1;
+    text-align: center;
+    transform: rotate(-3deg);
+}
+
+.titre-nuage span {
+    position: relative;
+}
+
+/* même soulignement vert que les autres titres */
+.titre-nuage span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -.12em;
+    height: .2em;
+    background: url(./assets/SVG/Traie.svg) no-repeat center / 100% 100%;
+}
+
+@media (min-width: 768px) {
+
+    .mission h2 {
+        font-size: 3rem;
+    }
+
+    .mission {
+        padding: 2rem;
+    }
+
+    .mission-piliers {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mission-piliers li {
+        flex-direction: column;
+        justify-content: center;
+        gap: .5rem;
+        padding: 1.25rem .75rem;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+    .mission-piliers img {
+        width: 3.5rem;
+    }
+
+    /* mêmes marges latérales que le hero et la carte « Notre mission » */
+    .equipe,
+    .presentation {
+        padding: 1rem 3rem;
+    }
+
+    .equipe-titre,
+    .equipe-liste {
+        max-width: 1250px;
+        margin-inline: auto;
+    }
+
+    .equipe-titre {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .equipe-mot {
+        align-self: auto;
+        width: 16rem;
+        margin: .5rem 2rem 0 0;
+    }
+
+    /* grille : la présidente occupe un carré de 2 x 2 cartes */
+    .equipe ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem 1.25rem;
+        padding: 0;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .equipe li {
+        --rayon: 24px;
+        padding: var(--pad) var(--pad) .9rem;
+    }
+
+    .equipe li:hover {
+        transform: translateY(-4px) rotate(-1deg);
+    }
+
+    .equipe .president:hover {
+        transform: rotate(-2deg);
+    }
+
+    .equipe .president {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+        --rayon: 32px;
+        --pad: .7rem;
+        padding: var(--pad);
+        border-radius: var(--rayon);
+    }
+
+    .equipe figure {
+        aspect-ratio: 5 / 4;
+    }
+
+    .equipe .president figure {
+        aspect-ratio: auto;
+    }
+
+    .equipe h3 {
+        font-size: 1.25rem;
+    }
+
+    .equipe .role {
+        font-size: .875rem;
+    }
+
+    .equipe .identite {
+        left: -1.25rem;
+        bottom: -1.75rem;
+        width: 19rem;
+    }
+
+    .equipe .president h3 {
+        font-size: 2rem;
+    }
+
+    .equipe .president .role {
+        font-size: .95rem;
+    }
+
+    .badge {
+        top: -1rem;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* copies du carrousel infini : inutiles dans la grille */
+    .equipe li[data-clone],
+    .carrousel-fleche,
+    .carrousel-points {
+        display: none;
+    }
+
+    .presentation video {
+        border-width: 6px;
+        border-radius: 36px;
+    }
+
+    .titre-nuage {
+        top: -3.25rem;
+        left: -1.5rem;
+        width: 19rem;
+        font-size: 1.95rem;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    .mission {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    /* trait de séparation entre le texte et les piliers */
+    .mission-piliers {
+        padding-left: 2.5rem;
+        border-left: 2px solid #012b5e26;
+    }
+
+    .equipe ul {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .equipe h3 {
+        font-size: 1.15rem;
+    }
+}
+
+/* --------------------
+   Page Événements
+-------------------- */
+
+/* en-tête : titre, sous-titre, filtres, mascotte sur son nuage */
+.evt-tete {
+    position: relative;
+    max-width: 1250px;
+    margin: 1rem auto 0;
+    padding-block: 1rem 1.5rem;
+}
+
+.evt-titre {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    max-width: 38rem;
+}
+
+.evt-tete h1 {
+    color: var(--blanc);
+    font-size: clamp(2.7rem, 11vw, 6.5rem);
+    line-height: .95;
+    text-shadow: var(--text-shadow), 0 4px 14px #012b5e99;
+}
+
+/* couronne verte posée sur le titre */
+.evt-tete h1::after {
+    right: -.45em;
+    bottom: auto;
+    top: -.45em;
+    width: .8em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
+    transform: rotate(12deg);
+}
+
+.evt-tete p {
+    max-width: 62%;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    text-shadow: var(--text-shadow);
+}
+
+.evt-mascotte {
+    position: absolute;
+    z-index: 0;
+    top: -.5rem;
+    right: -1.8rem;
+    width: min(46vw, 13rem);
+    height: auto;
+    pointer-events: none;
+}
+
+/* filtres : "Tous" (actif) en crème, les autres en vert comme les boutons du site */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1.1rem 0 1.4rem;
+}
+
+.filtres button {
+    padding: .35em 1.1em;
     border: none;
-    background-color: var(--blanc);
+    border-radius: 999px;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform .3s ease-in-out, filter .3s ease-in-out;
 }
 
-.events [data-nom=afterwork] {
-    background: url(./assets/evenements/afterwork.webp) cover/center;
+.filtres button[aria-pressed="true"] {
+    background: var(--creme);
+    font-weight: 600;
+}
+
+.filtres button:hover {
+    transform: scale(1.05);
+}
+
+.filtres button:focus-visible {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* "À la une" */
+.une {
+    max-width: 1250px;
+    padding-block: 2.5rem 1rem;
+}
+
+.une-carte {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: .9rem;
+    /* angles concentriques : rayon intérieur = rayon extérieur − espacement */
+    --rayon: 36px;
+    --pad: 1rem;
+    padding: var(--pad);
+    border-radius: var(--rayon);
+    background: #fffaf5;
+    color: var(--bleu);
+    box-shadow: 0 10px 30px #01173359;
+}
+
+.autocollant {
+    position: absolute;
+    top: -1.3rem;
+    left: .6rem;
+    z-index: 3;
+    padding: .1em .7em .15em;
+    border-radius: 14px;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow), 0 0 0 3px #fffaf5;
+    color: var(--bleu);
+    font-family: 'Modak', sans-serif;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    transform: rotate(-5deg);
+}
+
+.une-texte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .5rem 0 .5rem .4rem;
+}
+
+.une-texte h2 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1;
+}
+
+.date-une {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .2em .8em .2em .5em;
+    border-radius: 999px;
+    background: #e8eefc;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.date-une img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.une-texte>p {
+    font-size: .95rem;
+    line-height: 1.35;
+}
+
+.une-texte .btn {
+    margin-top: .3rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.une-carte figure {
+    position: relative;
+    align-self: stretch;
+    min-height: 13rem;
+}
+
+.une-carte figure>img:first-child {
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--rayon) - var(--pad));
+    object-fit: cover;
+}
+
+.deco-lunettes {
+    position: absolute;
+    top: -1rem;
+    right: -.4rem;
+    width: 5rem;
+    height: auto;
+    transform: rotate(10deg);
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px #01173366);
+}
+
+.deco-disco {
+    position: absolute;
+    bottom: -1.3rem;
+    left: -1.8rem;
+    width: 5rem;
+    height: auto;
+    filter: drop-shadow(0 3px 4px #01173366);
+}
+
+/* liste de tous les événements */
+.liste-evt {
+    max-width: 1250px;
+    padding-top: 2rem;
+}
+
+.liste-evt .titre-section {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+}
+
+.evt-grille {
+    display: grid;
+    gap: .9rem;
+    list-style: none;
+}
+
+.evt-grille li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42% 1fr auto;
+    align-items: center;
+    gap: .8rem;
+    --rayon: 28px;
+    --pad: .5rem;
+    padding: var(--pad) .8rem var(--pad) var(--pad);
+    border-radius: var(--rayon);
+    background: #fffaf5;
+    color: var(--bleu);
+    box-shadow: 0 6px 18px #01173340;
+    transition: transform .3s ease-in-out;
+}
+
+.evt-grille li[hidden] {
+    display: none;
+}
+
+.evt-grille figure {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: calc(var(--rayon) - var(--pad));
+    overflow: hidden;
+    background: #e3ebff;
+}
+
+.evt-grille figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
+    transition: transform .4s ease-in-out;
+}
+
+.pastille {
+    position: absolute;
+    left: .4rem;
+    bottom: .4rem;
+    padding: .1em .75em;
+    border-radius: 999px;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.evt-texte h3 {
+    font-size: 1.35rem;
+    line-height: 1.05;
+}
+
+.evt-texte p {
+    margin-top: .25rem;
+    font-size: .9rem;
+    line-height: 1.3;
+}
+
+/* toute la carte est cliquable */
+.evt-texte h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.evt-texte h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+/* décoration au choix, posée sur le coin haut droit de la carte */
+.evt-deco {
+    position: absolute;
+    top: -1.2rem;
+    right: .1rem;
+    z-index: 2;
+    width: auto;
+    height: 3.6rem;
+    transform: rotate(8deg);
+    transition: transform .3s ease-in-out;
+    filter: drop-shadow(0 2px 3px #01173366);
+    pointer-events: none;
+}
+
+.evt-grille li:hover .evt-deco {
+    transform: rotate(-4deg) scale(1.12);
+}
+
+.rond {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    aspect-ratio: 1 / 1;
+    border: 2.5px solid var(--bleu);
+    border-radius: 50%;
+    color: var(--bleu);
+    transition: transform .3s ease-in-out, background .3s ease-in-out, color .3s ease-in-out;
+}
+
+.rond svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.evt-grille li:hover {
+    transform: translateY(-4px);
+}
+
+.evt-grille li:hover figure img {
+    transform: scale(1.06);
+}
+
+.evt-grille li:hover .rond {
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+.evt-grille li:has(a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.evt-vide {
+    padding: 1.5rem;
+    border-radius: 24px;
+    background: #fffaf5;
+    color: var(--bleu);
+    text-align: center;
+}
+
+.evt-vide[hidden] {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .evt-tete {
+        min-height: 15rem;
+        padding-inline: 3rem;
+    }
+
+    .evt-mascotte {
+        top: 0;
+        right: 1rem;
+        width: 22rem;
+    }
+
+    .evt-tete p {
+        max-width: 30rem;
+        font-size: 1.25rem;
+    }
+
+    .une,
+    .liste-evt {
+        padding-inline: 3rem;
+    }
+
+    .une-carte {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 2rem;
+        --rayon: 48px;
+        --pad: 1.5rem;
+    }
+
+    .autocollant {
+        top: -1.6rem;
+        left: 1.8rem;
+        font-size: 2.2rem;
+    }
+
+    .une-texte {
+        gap: .9rem;
+        padding-left: 1.2rem;
+    }
+
+    .une-texte>p {
+        font-size: 1.1rem;
+    }
+
+    .une-carte figure {
+        min-height: 18rem;
+    }
+
+    .deco-lunettes {
+        width: 8rem;
+        top: -1.8rem;
+        right: -1rem;
+    }
+
+    .deco-disco {
+        width: 7.5rem;
+        bottom: -2.3rem;
+        left: -3.3rem;
+    }
+
+    /* cartes verticales : image au-dessus, texte + flèche dessous */
+    .evt-grille {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.1rem;
+    }
+
+    .evt-grille li {
+        grid-template-columns: 1fr auto;
+        /* ligne 1 : image (hauteur de l'image) ; ligne 2 : texte en haut, flèche en bas de carte */
+        grid-template-rows: auto 1fr;
+        align-items: stretch;
+        align-content: start;
+        --rayon: 30px;
+        --pad: .6rem;
+        padding: var(--pad) var(--pad) 1rem;
+    }
+
+    .evt-grille figure {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 9;
+    }
+
+    .evt-texte {
+        padding-left: .4rem;
+    }
+
+    .rond {
+        align-self: end;
+    }
+
+    .evt-texte h3 {
+        font-size: 1.6rem;
+    }
+
+    .rond {
+        margin-right: .3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .evt-grille {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .evt-grille li,
+    .evt-grille figure img {
+        transition: none;
+    }
+}
+
+/* --------------------
+   Fiche événement
+-------------------- */
+
+.fiche {
+    position: relative;
+    max-width: 1250px;
+    margin: 1rem auto 0;
+    padding: 1rem 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    isolation: isolate;
+}
+
+/* voile bleu foncé derrière le texte : garde le blanc lisible sur les nuages du fond */
+.fiche::before {
+    content: "";
+    position: absolute;
+    inset: -3rem auto -3rem -3rem;
+    width: 80%;
+    z-index: -1;
+    /* l'ellipse s'éteint exactement sur les bords de la boîte : aucun bord visible */
+    background: radial-gradient(farthest-side at 50% 50%, #012b5ed9, #012b5e00);
+    pointer-events: none;
+}
+
+.retour {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    padding: .3em 1em .3em .8em;
+    border: 2px solid var(--blanc);
+    border-radius: 999px;
+    color: var(--blanc);
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: transform .3s ease-in-out, background .3s ease-in-out, color .3s ease-in-out;
+}
+
+.retour:hover {
+    background: var(--blanc);
+    color: var(--bleu);
+    transform: scale(1.04);
+}
+
+.fiche-tete {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fiche h1 {
+    position: relative;
+    color: var(--blanc);
+    font-size: clamp(2.2rem, 9.5vw, 5.4rem);
+    line-height: .95;
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow), 0 4px 14px #012b5e99;
+}
+
+.fiche h1 span {
+    color: var(--accent);
+}
+
+/* couronne verte posée sur le titre */
+.fiche h1::after {
+    right: -.2em;
+    bottom: auto;
+    top: -.6em;
+    width: .8em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
+    transform: rotate(12deg);
+}
+
+.infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    list-style: none;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3em 1em .3em .7em;
+    border-radius: 999px;
+    background: var(--creme);
+    color: var(--bleu);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.info img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.info svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.info-live {
+    border: 2.5px solid var(--blanc);
+    background: none;
+    color: var(--blanc);
+    font-weight: 500;
+}
+
+/* photo principale façon polaroid, scotch vert et petits traits */
+.polaroid {
+    --rayon: 28px;
+    --pad: .8rem;
+    position: relative;
+    align-self: center;
+    width: min(92%, 28rem);
+    margin: 1.4rem 0 .8rem;
+    padding: var(--pad);
+    border-radius: var(--rayon);
+    background: #f4f6ff;
+    box-shadow: 0 8px 20px #01173366;
+    transform: rotate(3deg);
+}
+
+.polaroid>img:not(.traits):not(.scotch) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--rayon) - var(--pad));
+    object-fit: cover;
+}
+
+.scotch {
+    position: absolute;
+    top: -1.6rem;
+    left: 50%;
+    width: 8rem;
+    height: auto;
+    transform: translateX(-50%) rotate(-3deg);
+    filter: drop-shadow(0 2px 3px #01173340);
+}
+
+.traits {
+    position: absolute;
+    top: -2.2rem;
+    right: -1.6rem;
+    width: auto;
+    height: 3.4rem;
+    transform: rotate(40deg);
+    filter: brightness(0) invert(1);
+}
+
+.fiche-texte {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    max-width: 38rem;
+    margin-top: .5rem;
+    text-shadow: var(--text-shadow);
+}
+
+.fiche-texte h2 {
+    font-size: 1.7rem;
+    line-height: 1.1;
+}
+
+.fiche-texte p {
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+
+.trait-vert {
+    width: 8rem;
+    height: auto;
+}
+
+/* galerie : titre dans un nuage crème + photos à bordure blanche */
+.galerie-evt {
+    max-width: 1250px;
+    padding-block: 1rem 3rem;
+}
+
+.nuage-galerie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    width: 12.5rem;
+    aspect-ratio: 213.62 / 89.56;
+    margin: 0 0 -1rem .2rem;
+    padding: 0 1.2rem .3rem;
+    background: url(./assets/SVG/NuageCreme.svg) no-repeat center / 100% 100%;
+    color: var(--bleu);
+    font-size: 2rem;
+    line-height: 1;
+    transform: rotate(-4deg);
+    position: relative;
+    z-index: 2;
+}
+
+.nuage-galerie img {
+    width: 2.4rem;
+    height: auto;
+}
+
+/* mobile : 1re photo en grand sur toute la largeur, les suivantes par deux */
+.galerie-evt ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .8rem;
+    list-style: none;
+}
+
+.galerie-evt li:first-child {
+    grid-column: 1 / -1;
+}
+
+.galerie-evt li {
+    --rayon: 22px;
+    --pad: 5px;
+    padding: var(--pad);
+    border-radius: var(--rayon);
+    background: #fffaf5;
+    box-shadow: 0 6px 16px #01173340;
+    transition: transform .3s ease-in-out;
+}
+
+.galerie-evt li:hover {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+.zoom-photo {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--rayon) - var(--pad));
+    background: none;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.zoom-photo:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.zoom-photo img {
+    transition: transform .4s ease-in-out;
+}
+
+.zoom-photo:hover img {
+    transform: scale(1.05);
+}
+
+/* Photo agrandie */
+.lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--blanc);
+    place-items: center;
+}
+
+.lightbox[open] {
+    display: grid;
+}
+
+.lightbox::backdrop {
+    background: #012b5ee6;
+    backdrop-filter: blur(6px);
+}
+
+.lightbox figure {
+    display: grid;
+    gap: .6rem;
+    justify-items: center;
+    max-width: min(92vw, 70rem);
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    border: 6px solid #fffaf5;
+    background: #fffaf5;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px #01173380;
+}
+
+.lightbox figcaption {
+    font-weight: 600;
+}
+
+.lightbox button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background: #fffaf5;
+    color: var(--bleu);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #01173360;
+}
+
+.lightbox button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.lightbox button svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.lb-prec svg,
+.retour svg {
+    transform: scaleX(-1);
+}
+
+.lb-fermer {
+    top: 1rem;
+    right: 1rem;
+}
+
+.lb-prec,
+.lb-suiv {
+    bottom: 1.2rem;
+}
+
+.lb-prec {
+    left: calc(50% - 3.6rem);
+}
+
+.lb-suiv {
+    right: calc(50% - 3.6rem);
+}
+
+@media (min-width: 768px) {
+    .lb-prec,
+    .lb-suiv {
+        top: calc(50% - 1.5rem);
+        bottom: auto;
+    }
+
+    .lb-prec {
+        left: 1.5rem;
+    }
+
+    .lb-suiv {
+        right: 1.5rem;
+    }
+}
+
+.galerie-evt li img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--rayon) - var(--pad));
+    object-fit: cover;
+}
+
+@media (min-width: 768px) {
+    .fiche {
+        padding-inline: 3rem;
+    }
+
+    .polaroid {
+        position: absolute;
+        align-self: auto;
+        margin: 0;
+        transform: rotate(6deg);
+        top: 4rem;
+        right: 3rem;
+        width: min(36vw, 22rem);
+        --pad: 1rem;
+        --rayon: 34px;
+    }
+
+    .scotch {
+        top: -2.2rem;
+        width: 12rem;
+    }
+
+    .traits {
+        height: 4.5rem;
+        top: -3rem;
+        right: -2.6rem;
+    }
+
+    .fiche-tete {
+        min-height: 15rem;
+        max-width: 58%;
+    }
+
+    .fiche-texte h2 {
+        font-size: 2.1rem;
+    }
+
+    .fiche-texte p {
+        font-size: 1.2rem;
+    }
+
+    .fiche-texte {
+        max-width: 36rem;
+    }
+
+    .galerie-evt {
+        padding-inline: 3rem;
+    }
+
+    .nuage-galerie {
+        width: 16rem;
+        margin: 0 0 -1.6rem .5rem;
+        font-size: 2.5rem;
+    }
+
+    .nuage-galerie img {
+        width: 3rem;
+    }
+
+    /* tablette / ordinateur : colonnes qui s'adaptent à la largeur (au moins 13 rem par photo) */
+    .galerie-evt ul {
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 1.1rem;
+    }
+
+    .galerie-evt li:first-child {
+        grid-column: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .polaroid {
+        right: 4rem;
+        width: min(38vw, 32rem);
+    }
+
+    .fiche-tete {
+        max-width: 55%;
+    }
+}
+
+/* --------------------
+   Page Contact
+-------------------- */
+
+/* mobile : une seule colonne, Walid posé à droite du titre */
+.contact {
+    position: relative;
+    display: grid;
+    gap: 1.6rem;
+    max-width: 1400px;
+    padding: 1rem 1.2rem 5rem;
+}
+
+.contact-titre {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: .8rem;
+}
+
+.contact h1 {
+    color: var(--blanc);
+    font-size: clamp(3.4rem, 15vw, 8.5rem);
+    line-height: .88;
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow), 0 4px 14px #012b5e99;
+}
+
+.mot-nous,
+.mot-contacter {
+    display: block;
+    width: fit-content;
+}
+
+.mot-contacter {
+    color: var(--accent);
+}
+
+.contact h1::after,
+.mot-contacter::after {
+    content: none;
+}
+
+/* trois traits verts à droite de "NOUS" */
+.mot-nous {
+    position: relative;
+}
+
+.mot-nous::after {
+    content: "";
+    position: absolute;
+    top: -.15em;
+    right: -1em;
+    width: .8em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/rayons-vert.svg) no-repeat center / contain;
+}
+
+.contact-titre p {
+    max-width: 14rem;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    text-shadow: var(--text-shadow);
+}
+
+/* pastilles email + instagram */
+.contact-liens {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: .9rem;
+    justify-items: start;
+    list-style: none;
+    width: min(100%, 17rem);
+    padding-left: .6rem;
+}
+
+.contact-liens::before {
+    content: "";
+    position: absolute;
+    top: -1.7rem;
+    left: -1.2rem;
+    width: 2.6rem;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/rayons-vert.svg) no-repeat center / contain;
+    transform: scaleX(-1);
+}
+
+.contact-liens li {
+    width: 100%;
+}
+
+.contact-liens a {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .55rem 1.2rem;
+    border-radius: 999px;
+    background: var(--creme);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: transform .3s ease-in-out;
+}
+
+.contact-liens a:hover {
+    transform: scale(1.05);
+}
+
+.contact-liens a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.contact-liens img {
+    width: 2.6rem;
+    height: 2.6rem;
+    flex-shrink: 0;
+}
+
+/* Walid : éclat vert derrière, couronne et traits autour */
+.contact-walid {
+    /* Walid n'apparaît que sur grand écran (≥ 1280px) : en dessous il gênait le titre */
+    display: none;
+    position: absolute;
+    z-index: 0;
+    top: 2.2rem;
+    right: -.2rem;
+    width: min(40vw, 11rem);
+    pointer-events: none;
+}
+
+.walid-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 14px #01173366);
+}
+
+.walid-eclat {
+    position: absolute;
+    left: -30%;
+    top: 30%;
+    width: 62%;
+    height: auto;
+}
+
+.walid-couronne {
+    position: absolute;
+    z-index: 1;
+    top: -1.2rem;
+    left: -26%;
+    width: 3.2rem;
+    height: auto;
+    transform: rotate(-8deg);
+}
+
+.walid-rayons {
+    position: absolute;
+    z-index: 1;
+    top: -.4rem;
+    right: -.6rem;
+    width: 3.6rem;
+    height: auto;
+}
+
+/* formulaire sur sa forme crème, scotché */
+.contact-form {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: .3rem;
+    padding: 3.2rem 2rem 2.6rem;
+    color: var(--bleu);
+}
+
+.contact-form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(./assets/SVG/FormeContactCreme.svg) no-repeat center / 100% 100%;
+}
+
+.contact-scotch {
+    position: absolute;
+    top: -1.9rem;
+    left: 56%;
+    width: 9rem;
+    height: auto;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.contact-form label {
+    margin-top: .7rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.contact-form label:first-of-type {
+    margin-top: 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: .55em .9em;
+    border: 2px solid #0a3a8a;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--bleu);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.contact-form textarea {
+    min-height: 8rem;
+    border-radius: 1.2rem;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #01173399;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.contact-envoyer {
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.3rem;
+    padding: .55em 1em;
+    border: 0;
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-envoyer img {
+    width: 1.7rem;
+    height: 1.7rem;
+}
+
+/* polaroid de Walid en bas à gauche */
+.contact-photo {
+    position: relative;
+    width: 9.5rem;
+    margin: .5rem 0 0 .5rem;
+    transform: rotate(-9deg);
+}
+
+.contact-photo>img:not(.photo-rayons) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 12px #01173366);
+}
+
+.photo-rayons {
+    position: absolute;
+    top: -1.4rem;
+    left: .2rem;
+    width: 2.6rem;
+    transform: scaleX(-1) rotate(8deg);
+}
+
+@media (min-width: 768px) {
+    .contact {
+        padding-inline: 3rem;
+    }
+
+    .contact h1 {
+        font-size: clamp(4rem, 11vw, 8.5rem);
+    }
+
+    .contact-form {
+        width: min(100%, 31rem);
+        justify-self: center;
+        padding: 3.6rem 2.6rem 3rem;
+    }
+
+    .contact-walid {
+        width: 14rem;
+        top: 1.5rem;
+        right: 2rem;
+    }
+
+    .contact-photo {
+        width: 11rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .contact {
+        grid-template-columns: minmax(15rem, 1fr) 31rem minmax(0, 1.1fr);
+        grid-template-areas:
+            "titre titre walid"
+            "liens form  walid"
+            "photo form  walid";
+        align-items: start;
+        column-gap: 2.5rem;
+        row-gap: 1.5rem;
+        padding-block: 2rem 4rem;
+    }
+
+    .contact h1 {
+        font-size: clamp(5rem, 8vw, 9rem);
+    }
+
+    .contact-titre {
+        grid-area: titre;
+    }
+
+    .contact-titre p {
+        max-width: 30rem;
+        font-size: 1.2rem;
+    }
+
+    .contact-liens {
+        grid-area: liens;
+        margin-top: 2rem;
+    }
+
+    .contact-form {
+        grid-area: form;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .contact-walid {
+        display: block;
+        position: relative;
+        grid-area: walid;
+        top: auto;
+        right: auto;
+        width: min(100%, 27rem);
+        justify-self: center;
+        align-self: center;
+    }
+
+    .walid-eclat {
+        left: -2%;
+        top: 22%;
+        width: 48%;
+    }
+
+    .walid-couronne {
+        top: -1rem;
+        left: -8%;
+        width: 6rem;
+    }
+
+    .walid-rayons {
+        top: 0;
+        right: -2rem;
+        width: 6.5rem;
+    }
+
+    .contact-photo {
+        grid-area: photo;
+        align-self: end;
+        width: 12rem;
+        margin: 1rem 0 0 1rem;
+    }
+
+    .contact-liens::before {
+        width: 3.4rem;
+        left: -2rem;
+    }
+}
+
+/* --------------------
+   Page Boutique
+-------------------- */
+
+.page-boutique main {
+    background-color: #014b95;
+    background-image: url(./assets/decor/bg2_Top.png), url(./assets/decor/bg2_Bottom.png);
+    background-repeat: no-repeat;
+    background-size: auto;
+    background-position: 70% top, 70% bottom;
+}
+
+/* texte réservé aux lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* en-tête : titre, texte, deux pastilles, Walid sur grand écran */
+.bt-tete {
+    position: relative;
+    display: grid;
+    max-width: 1250px;
+    padding-block: 1rem 2rem;
+}
+
+.bt-titre {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1rem;
+}
+
+.bt-tete h1 {
+    color: var(--blanc);
+    font-size: clamp(3.1rem, 14vw, 7.5rem);
+    line-height: .9;
+    text-transform: uppercase;
+    text-shadow: var(--text-shadow), 0 4px 14px #012b5e99;
+}
+
+.bt-tete h1 span {
+    display: block;
+    width: fit-content;
+}
+
+.mot-boutique {
+    color: var(--accent);
+}
+
+/* couronne verte à droite de "LA" */
+.mot-la {
+    position: relative;
+}
+
+.mot-la::after {
+    content: "";
+    position: absolute;
+    top: -.1em;
+    right: -1em;
+    width: .85em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/Couronne.svg) no-repeat center / contain;
+    transform: rotate(10deg);
+}
+
+.bt-tete h1::after {
+    content: none;
+}
+
+.bt-titre>p {
+    max-width: 34rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-shadow: var(--text-shadow), 0 0 14px #012b5ee6;
+}
+
+/* deux pastilles à plat, comme les boutons du site */
+.bt-atouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    list-style: none;
+}
+
+.bt-atouts li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .45rem 1.1rem .45rem .8rem;
+    border-radius: 999px;
+    background: var(--creme);
+    box-shadow: var(--shadow);
+    color: var(--bleu);
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.bt-atouts svg {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Walid : seulement sur grand écran, il ne doit pas gêner le titre */
+.bt-walid {
+    display: none;
+    position: relative;
+    pointer-events: none;
+}
+
+.bt-walid .walid-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 14px #01173366);
+}
+
+.bt-walid .walid-eclat {
+    position: absolute;
+    left: -12%;
+    top: 0;
+    width: 62%;
+    height: auto;
+}
+
+.bt-walid .walid-rayons {
+    position: absolute;
+    z-index: 1;
+    top: -.5rem;
+    right: 2rem;
+    width: 5.5rem;
+    height: auto;
+}
+
+/* "Nos produits" : panneau crème + filtres */
+.bt-produits {
+    max-width: 1250px;
+    padding-block: 1rem 2.5rem;
+}
+
+.bt-entete {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    gap: .9rem;
+    width: min(100%, 50rem);
+    margin: 0 auto 1.8rem;
+    padding: 3rem 2.2rem 2.7rem;
+    text-align: center;
+}
+
+.bt-entete::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(./assets/SVG/FormeBoutiqueCreme.svg) no-repeat center / 100% 100%;
+}
+
+.bt-entete h2 {
+    position: relative;
+    color: var(--bleu);
+    font-size: clamp(2.8rem, 10vw, 4.2rem);
+    line-height: 1;
+}
+
+.bt-entete h2::after {
+    content: "";
+    position: absolute;
+    top: -.1em;
+    right: -.9em;
+    width: .7em;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/rayons-vert.svg) no-repeat center / contain;
+}
+
+.filtres-bt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem;
+}
+
+.filtres-bt button {
+    padding: .3em 1.1em;
+    border: 2px solid var(--bleu);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--bleu);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .3s ease-in-out, background .3s ease-in-out;
+}
+
+.filtres-bt button[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow);
+}
+
+.filtres-bt button:hover {
+    transform: scale(1.05);
+}
+
+.filtres-bt button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* produits : carrousel qu'on fait glisser sur mobile, grille ensuite */
+.bt-liste {
+    display: flex;
+    gap: .9rem;
+    margin-inline: -1rem;
+    padding: .5rem 1rem 1rem;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+}
+
+.bt-liste::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-liste li {
+    position: relative;
+    flex: 0 0 min(78%, 17rem);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "photo photo" "nom nom" "prix rond";
+    align-items: center;
+    row-gap: .5rem;
+    padding: 1.1rem 1.1rem 1rem;
+    border-radius: 1.8rem;
+    background: var(--creme);
+    box-shadow: 0 8px 20px #01173340;
+    color: var(--bleu);
+    scroll-snap-align: center;
+    transition: transform .3s ease-in-out;
+}
+
+.bt-liste li[hidden] {
+    display: none;
+}
+
+.bt-liste li:hover {
+    transform: translateY(-4px);
+}
+
+.bt-liste li:hover .rond {
+    background: var(--bleu);
+    color: var(--blanc);
+}
+
+.bt-liste img {
+    grid-area: photo;
+    width: 100%;
+    height: 14rem;
+    object-fit: contain;
+    transition: transform .4s ease-in-out;
+}
+
+.bt-liste li:hover img {
+    transform: scale(1.05);
+}
+
+.bt-liste h3 {
+    grid-area: nom;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.prix {
+    grid-area: prix;
+    width: fit-content;
+    padding: .1em .8em;
+    border-radius: 999px;
+    background: var(--degrade-vert);
+    box-shadow: var(--shadow);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.bt-liste .rond {
+    grid-area: rond;
+}
+
+.produit-voir {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: zoom-in;
+}
+
+.produit-voir:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* petits points sous le carrousel (mobile) */
+.bt-points {
+    display: flex;
+    justify-content: center;
+    gap: .6rem;
+    list-style: none;
+}
+
+.bt-points li {
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: #ffffff59;
+    transition: background .3s ease-in-out;
+}
+
+.bt-points li[aria-current="true"] {
+    background: var(--accent);
+}
+
+.bt-produits .evt-vide {
+    margin-top: 1rem;
+}
+
+/* "Pourquoi acheter ici ?" */
+.bt-pourquoi {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "titre titre" "liste photo";
+    gap: 1.2rem .8rem;
+    max-width: 1250px;
+    margin: 1.5rem 1rem 3rem;
+    padding: 2.2rem 1.5rem 2.6rem;
+    color: var(--bleu);
+}
+
+.bt-pourquoi::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* mobile : forme douce en CSS (la forme dessinée serait trop étirée en hauteur) */
+    background: var(--creme);
+    border-radius: 3rem 4.5rem 3.5rem 4rem / 3.5rem 3rem 4.5rem 3.5rem;
+}
+
+.pourquoi-titre {
+    grid-area: titre;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.pourquoi-titre img {
+    width: 4.6rem;
+    height: auto;
+}
+
+.pourquoi-titre h2 {
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    line-height: .95;
+    transform: rotate(-5deg);
+}
+
+.pourquoi-liste {
+    grid-area: liste;
+    display: grid;
+    gap: .9rem;
+    align-content: center;
+    list-style: none;
+}
+
+.pourquoi-liste li {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.pourquoi-liste img,
+.pourquoi-liste svg {
+    width: 2.3rem;
+    height: 2.3rem;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.pourquoi-photo {
+    grid-area: photo;
+    position: relative;
+    align-self: center;
+    width: 8.5rem;
+    margin: 0 -.6rem 0 0;
+    transform: rotate(8deg);
+}
+
+.pourquoi-photo>img:not(.photo-rayons) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 12px #01173366);
+}
+
+.pourquoi-photo .photo-rayons {
+    top: -1.5rem;
+    left: auto;
+    right: -.4rem;
+    transform: rotate(0);
+}
+
+@media (min-width: 768px) {
+    .bt-tete,
+    .bt-produits {
+        padding-inline: 3rem;
+    }
+
+    .bt-tete h1 {
+        font-size: clamp(5rem, 10vw, 7.5rem);
+    }
+
+    .mot-du::before {
+        content: "";
+        position: absolute;
+        top: .1em;
+        left: -.95em;
+        width: .8em;
+        aspect-ratio: 1 / 1;
+        background: url(./assets/SVG/rayons-vert.svg) no-repeat center / contain;
+        transform: scaleX(-1);
+    }
+
+    .mot-du {
+        position: relative;
+    }
+
+    .bt-entete {
+        padding: 3.6rem 4rem 3.2rem;
+    }
+
+    .bt-liste {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem;
+        margin-inline: 0;
+        padding: .5rem 0 1rem;
+        overflow: visible;
+    }
+
+    .bt-liste li {
+        flex: none;
+    }
+
+    .bt-liste img {
+        height: 16rem;
+    }
+
+    .bt-points {
+        display: none;
+    }
+
+    .bt-pourquoi {
+        margin-inline: 3rem;
+        padding: 2.4rem 2.5rem;
+    }
+
+    .bt-pourquoi::before {
+        background: url(./assets/SVG/FormeBoutiqueCreme.svg) no-repeat center / 100% 100%;
+        border-radius: 0;
+    }
+
+    .pourquoi-liste li {
+        font-size: 1.05rem;
+    }
+
+    .pourquoi-photo {
+        width: 11rem;
+        margin: 0 0 -1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .bt-tete {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .bt-walid {
+        display: block;
+    }
+
+    .bt-liste {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .bt-pourquoi {
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas: "titre liste photo";
+        align-items: center;
+        gap: 1.5rem;
+        margin-inline: auto;
+        width: calc(100% - 6rem);
+    }
+
+    .pourquoi-titre h2 {
+        max-width: 7.6em;
+    }
+
+    .pourquoi-titre::after {
+        content: "";
+        width: 5rem;
+        aspect-ratio: 100 / 60;
+        background: url(./assets/SVG/fleche-courbe.svg) no-repeat center / contain;
+    }
+
+    .pourquoi-photo {
+        align-self: center;
+        margin: -2rem 0;
+    }
+}
+
+@media (min-width: 1280px) {
+    .bt-tete {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    }
+}
+
+/* --------------------
+        Footer
+-------------------- */
+
+.footer {
+    position: relative;
+    z-index: 1;
+    margin-top: -2.5rem;
+    /* remonte sur le bas de main : le décor passe derrière les coins arrondis */
+    padding: 2.5rem 1.25rem 1.5rem;
+    background: var(--degrade-bleu);
+    border-radius: 40px 40px 0 0;
+    box-shadow: inset 0 1px 0 #fff6, 0 -10px 30px #01173340;
+    font-size: 1rem;
+}
+
+.footer::before {
+    position: absolute;
+    top: -3.75rem;
+    right: 3rem;
+    width: 6.5rem;
+    aspect-ratio: 1 / 1;
+    background: url(./assets/SVG/Etoiles.svg) no-repeat center / contain;
+    filter: var(--drop-shadow);
+    pointer-events: none;
+    content: "";
 
 }
 
-.event [data-nom=soiré-mmi] {
-    background: url(./assets/evenements/afterwork.webp) cover/center;
-
+/* contenu centré dans le footer pleine largeur */
+.footer-contenu {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 1250px;
+    margin: auto;
 }
 
-.events [data-nom=WEI] {
-    background: url(./assets/evenements/afterwork.webp) cover/center;
+.footer h2 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    text-shadow: var(--text-shadow);
+}
 
+.footer ul {
+    list-style: none;
+    display: grid;
+    gap: .75rem;
+}
+
+/* mobile : les liens « Découvrir » sur deux colonnes */
+.footer-liens ul {
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem 1.25rem;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .3s ease-in-out;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.footer :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.footer address {
+    font-style: normal;
+}
+
+.footer-colonne {
+    min-width: 0;
+    /* laisse la colonne rétrécir au lieu de déborder */
+}
+
+.footer-contact {
+    font-size: .875rem;
+}
+
+.footer-contact .footer-lien {
+    gap: .625rem;
+}
+
+.footer-contact a {
+    overflow-wrap: anywhere;
+}
+
+.footer-marque,
+.footer-copy {
+    grid-column: 1 / -1;
+}
+
+.footer-marque {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.footer-logos {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-logos img {
+    max-height: 3rem;
+    width: auto;
+}
+
+.footer-logos img:not(:first-child) {
+    height: 1.5rem;
+}
+
+.footer-univ {
+    width: 8rem;
+    height: auto;
+}
+
+.footer-lien {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: fit-content;
+    font-style: normal;
+}
+
+.footer-icone {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 50%;
+    background: var(--degrade-vert);
+    color: var(--bleu);
+    box-shadow: var(--shadow);
+    transition: transform .3s ease-in-out;
+}
+
+a.footer-lien:hover .footer-icone {
+    transform: scale(1.1) rotate(-10deg);
+}
+
+.footer-copy {
+    padding-top: 1rem;
+    border-top: 1px solid #ffffff33;
+    font-size: .875rem;
+    opacity: .85;
 }
 
 /* --- Media Queries for Responsive Design --- */
 
 @media (min-width: 768px) {
+    section {
+        padding: 0;
+    }
 
     .btn-vert span {
         display: inline;
     }
 
     .hero {
-        padding: 2rem 3rem;
+        padding: 1rem 3rem;
     }
 
     h1 {
@@ -352,6 +3140,41 @@ h1::after {
         width: 13rem;
     }
 
+    .footer {
+        padding: 3rem 3rem 1.75rem;
+    }
+
+    .footer-contenu {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+
+    .footer-liens ul {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+    }
+
+    .footer h2 {
+        font-size: 1.75rem;
+    }
+
+    .footer-contact {
+        font-size: 1rem;
+    }
+
+    .footer-icone {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .footer-contact .footer-lien {
+        gap: .75rem;
+    }
+
+    .footer-marque,
+    .footer-copy {
+        grid-column: 1 / -1;
+    }
 
 }
 
@@ -382,40 +3205,109 @@ h1::after {
 
     .tete>img {
         display: block;
-        max-height: 300px;
+        max-height: var(--m);
         aspect-ratio: 1 / 1;
+    }
+
+    /* décorations de la mascotte : un seul bloc, réglable d'un coup ou image par image */
+    .tete>div::after {
+        --groupe-x: 3px;
+        --groupe-y: 0px;
+        --etoiles-x: 0.74;
+        --etoiles-y: 0.075;
+        --etoiles-w: 0.2;
+        --boucle-x: 0.73;
+        --boucle-y: 0.44;
+        --boucle-w: 0.45;
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        left: calc(100% + var(--groupe-x));
+        top: var(--groupe-y);
+        width: calc(var(--m) * 1.3);
+        height: var(--m);
+        background-image: url(./assets/SVG/Etoiles.svg), url(./assets/SVG/boucle.svg);
+        background-repeat: no-repeat;
+        background-position: calc(var(--m) * var(--etoiles-x)) calc(var(--m) * var(--etoiles-y)), calc(var(--m) * var(--boucle-x)) calc(var(--m) * var(--boucle-y));
+        background-size: calc(var(--m) * var(--etoiles-w)) auto, calc(var(--m) * var(--boucle-w)) auto;
+    }
+
+    .events>div {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+    .events ul {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(1, 1fr);
+    }
+
+    .footer-contenu {
+        grid-template-columns: 1fr 1.2fr 1.3fr;
+    }
+
+    /* 3 liens par colonne, lecture de haut en bas */
+    .footer-liens ul {
+        grid-template-columns: repeat(2, auto);
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+        justify-content: start;
+        gap: .75rem 2.5rem;
+    }
+
+    .footer-marque {
+        grid-column: auto;
     }
 
 }
 
+
 @media (min-width: 1280px) {
 
     h1 {
-        font-size: 10rem;
+        font-size: 8rem;
 
     }
 
+    .tete {
+        --m: 450px;
+    }
+
     .tete>img {
-        display: block;
-        max-height: 600px;
-        aspect-ratio: 1 / 1;
+        transform: translateY(3em);
+    }
+
+    .tete>div::after {
+        translate: 0 3em;
+        /* même décalage que la mascotte */
     }
 
 
 }
 
 @media (min-width: 1536px) {
-    h1 {
-        font-size: 13rem;
-
-    }
 
     nav {
         max-width: 1700px;
+        max-height: 550px;
         margin: auto;
     }
+}
 
-    .tete>img {
-        max-height: 700px;
+/* décor à sa taille réelle dès que la page tient dans la hauteur de l'image (1440px) */
+@media (min-width: 1100px) {
+
+    main {
+        background-size: auto;
+        background-position: right -500px top;
     }
+
+    .apropos main {
+        background-position: right -500px top, right -500px bottom;
+    }
+
 }
